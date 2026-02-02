@@ -1,0 +1,32 @@
+<!--pages/subPage/dither/dither.wxml-->
+<nav-bar title="实验室" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<view class="container">
+  <!-- 处理进度条 -->
+  <!-- <view class="progress-bar" style="width: {{ progress*100 }}"></view> -->
+
+  <!-- 主画布 -->
+  <canvas 
+    id="mainCanvas"
+    type="2d"
+    class="canvas"
+  />
+
+  <!-- 操作按钮 -->
+  <button 
+      class="btn primary" 
+      bindtap="processImage"
+      disabled="{{processing}}"
+    >
+      {{processing ? '处理中...' : '开始处理'}}
+    </button>
+    <button class="btn" bindtap="saveToAlbum">保存到相册</button>
+
+  <view style="height: 80px;"></view>
+
+  <canvas 
+  id="tempCanvas"
+  type="2d"
+  style="position: absolute; left: -9999px; width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+/>
+</view>

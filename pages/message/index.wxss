@@ -1,0 +1,81 @@
+/* 整体 */
+page {
+  background-color: #ffffff;
+}
+/* 
+page{
+  height: 100%;
+  overflow: auto;
+  overflow-y: auto;
+  background: linear-gradient(to bottom, #DAE5FF, #F5F7FB,#F5F7FB);
+} */
+
+/* 每一行 */
+.row {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 32rpx;
+  border-bottom: 1rpx solid #817a7a4f;
+}
+
+/* 头像 */
+.avatar-box {
+  position: relative;
+  margin-right: 24rpx;
+}
+
+.avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: #f2f2f2;
+}
+
+/* 小红点（不是数字） */
+.red-dot {
+  position: absolute;
+  top: 4rpx;
+  right: 4rpx;
+  width: 18rpx;
+  height: 18rpx;
+  background: #ff3b30;
+  border-radius: 50%;
+}
+
+/* 文字区域 */
+.text-box {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 第一行 */
+.line1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.title {
+  font-size: 32rpx;
+  color: #000;
+  font-weight: 400;
+}
+
+.time {
+  font-size: 24rpx;
+  color: #9a9a9a;
+}
+
+/* 第二行 */
+.line2 {
+  width: 100%;
+}
+
+.sub {
+  font-size: 28rpx;
+  color: #8a8a8a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

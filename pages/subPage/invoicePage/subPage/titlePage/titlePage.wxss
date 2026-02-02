@@ -1,0 +1,63 @@
+/* pages/subPage/invoicePage/subPage/titlePage/titlePage.wxss */
+
+.items-bacgournd {
+  
+  background-color: rgb(255, 255, 255);
+  border-radius: 40rpx;
+  margin-left: 30rpx;
+  margin-right: 30rpx;
+  margin-top: 30rpx;
+}
+
+.item-content {
+  /* padding-top: 16rpx;
+  padding-bottom: 16rpx; */
+  height: 176rpx;
+  padding-left: 40rpx;
+  padding-right: 40rpx;
+}
+
+.item-title {
+  font-size: 30rpx;
+  color: #4D4F55;
+  font-weight: 500;
+}
+
+.item-right-img {
+  width: 56rpx;
+  height: 56rpx;
+}
+
+.item-subtitle {
+  font-size: 30rpx;
+  color: #9E9E9E;
+  font-weight: 500;
+}
+
+
+
+.button-item {
+  font-size: 34rpx;
+  background-color: white;
+ 
+  padding-left: 50rpx;
+  padding-right: 50rpx;
+  height: 100rpx;
+  border-radius: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #D7E2FF;
+  margin-left: 16rpx;
+  margin-right: 16rpx;
+}
+
+.bottom-title {
+  font-size: 34rpx;
+  color: #4D4F55;
+}
+
+.button-hover {
+  background-color: #9ea3ac1c;
+  transform: scale(0.98);
+}

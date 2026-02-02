@@ -1,0 +1,68 @@
+<!--pages/subPage/reviewSub/editPage/editPage.wxml-->
+<nav-bar title="评价" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+
+<scroll-view class="scroll-page" scroll-y="true" style="height: {{safeHeight}}px;">
+  <view class="v-stack items-bacgournd">
+    <view class="h-stack item-content">
+      <view class="title-label">酒店名称</view>
+      <view style="flex: 1;"></view>
+      <view class="subtitle-label">{{sleectRoomData.store.name}}</view>
+    </view>
+
+    <view class="line-view"></view>
+
+
+
+    <view class="picker">
+        <view class="h-stack item-content">
+          <view class="title-label">房号</view>
+          <view style="flex: 1;"></view>
+          <view class="subtitle-label">{{sleectRoomData.room.nickNum}}</view>
+          <!-- <image src="/images/ic_right.png" mode="aspectFit" style="width: 48rpx; height: 48rpx;" /> -->
+        </view>
+      </view>
+
+
+
+    <view class="line-view"></view>
+    <view class="h-stack item-content">
+      <view class="title-label">入住时段</view>
+      <view style="flex: 1;"></view>
+      <view class="subtitle-label" style="font-size: 25rpx;">{{sleectRoomData.liveInAt}}至{{sleectRoomData.liveOutAt}}</view>
+    </view>
+    <view class="line-view"></view>
+
+    <!-- <datetimePicker defaultValue="{{time}}" bind:change="onTimeChange">
+      <view class="h-stack item-content" bind:tap="onCleaning">
+        <view class="title-label">要续住至</view>
+        <view style="flex: 1;"></view>
+        <view class="subtitle-label">{{time}}</view>
+        <image src="/images/ic_right.png" mode="aspectFit" style="width: 48rpx; height: 48rpx;" />
+      </view>
+    </datetimePicker> -->
+    <view class="line-view"></view>
+    <view class="h-stack item-content">
+      <view class="title-label">评价</view>
+      <view style="flex: 1;"></view>
+      <view class="subtitle-label" style="font-size: 20rpx;">
+
+        <view class="list">
+          <view class="item {{item<=active?'active':''}}" wx:for="{{list}}" bind:tap="itemClickOne" data-value="{{item}}"></view>
+        </view>
+
+      </view>
+    </view>
+
+  </view>
+
+  <view class="h-stack" style="padding-left: 32rpx; padding-top: 36rpx; padding-bottom: 20rpx;">
+    <view class="title-label">具体说说</view>
+    <view style="flex: 1;"></view>
+  </view>
+  <view class="leave-background">
+    <textarea style="height: 376rpx;" placeholder="您的反馈会督促我们做的更好" value="{{remark}}" bindinput="handleRemarkValue" />
+  </view>
+
+  <view class="button-bar" bind:tap="submitExtensionRoom" hover-class="button-hover" style="margin-top: 32rpx;">提交</view>
+</scroll-view>

@@ -1,0 +1,166 @@
+/* pages/subPage/publicPage/publicPage.wxss */
+
+page{
+  height: 100%;
+  overflow: auto;
+  overflow-y: auto;
+  background: linear-gradient(to bottom, #DAE5FF, #F5F7FB,#F5F7FB);
+}
+
+.swiper-background {
+  align-items: center;
+}
+
+.lock-room-title {
+  font-size: 64rpx;
+  color: #303336;
+  font-weight: 600;
+}
+/* 临时密码 */
+.password-background {
+  width: 542rpx;
+  height: 542rpx;
+  border-radius: 100%;
+  background-color: white;
+  align-items: center;
+  /* padding: 28rpx 28rpx; */
+  margin-top: 30rpx;
+}
+
+.password-background-border {
+  width: 484rpx;
+  height: 484rpx;
+  border-radius: 100%;
+  background-color: white;
+  border: 2rpx solid #E9EDF6;
+  margin-top: 28rpx;
+  margin-left: 28rpx;
+  /* 实现垂直，水平居中 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.qrcode-background {
+  border: 8rpx solid #3F74F8; 
+  width: 300rpx; 
+  height: 300rpx; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center;
+  border-radius: 40rpx;
+}
+
+.qrcode-tips {
+  font-size: 40rpx;
+  color: #3F74F8;
+  font-weight: 600;
+}
+
+.button-bar {
+  /* width: 50%; */
+  font-size: 34rpx;
+  background-color: white;
+  font-weight: 600;
+  padding-top:16rpx;
+  padding-bottom: 16rpx;
+  padding-left: 50rpx;
+  padding-right: 50rpx;
+  /* height: 50px; */
+  border-radius: 50rpx;
+  align-items: center;
+  text-align: center;
+  border: 2rpx solid #D7E2FF;
+  margin-left: 16rpx;
+  margin-right: 16rpx;
+}
+
+
+
+
+
+
+
+/* Tab */
+.tab {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30rpx;
+
+  /* position: fixed; */
+}
+
+.tab-item {
+  font-size: 32rpx;
+  color: #999;
+  margin: 0 60rpx;
+  padding-bottom: 10rpx;
+  align-items: center;
+  text-align: center;
+}
+
+.tab-item.active {
+  color: #333;
+  font-weight: bold;
+  position: relative;
+}
+
+.tab-item.active::after {
+  content: '';
+  width: 40rpx;
+  height: 6rpx;
+  background: #4b6bff;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  border-radius: 3rpx;
+}
+
+.blue-line {
+  width: 120rpx;      /* 横条长度，可按需要微调 */
+  height: 12rpx;      /* 横条厚度 */
+  background-color: #3f6cff; /* 蓝色 */
+  border-radius: 6rpx;
+  margin: 20rpx auto 0; /* 居中 */
+}
+
+
+
+
+
+/* 列表 */
+.list {
+  padding: 0 20rpx;
+
+  
+}
+
+.item{
+  background-color: #FFF;
+  padding: 20rpx;
+  border-radius: 20rpx;
+ 
+}
+
+.ta-item{
+  justify-content: space-between; /* 左右分开 */
+  display: flex;
+  line-height: 60rpx;
+}
+
+.right{
+  color: #999;
+}
+
+.btn{
+  position: fixed;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		z-index: 1;
+		background-color: #f6f6f6;
+		height: 150rpx;
+}
+
+

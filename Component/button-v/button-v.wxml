@@ -1,0 +1,5 @@
+<!--Component/button-v/button-v.wxml-->
+<view class="v-stack button-content" hover-class="button-hover">
+    <image class="button-icon" src="{{imgSrc}}" mode="aspectFit"/>
+    <view class="button-title">{{title}}</view>
+</view>

@@ -1,0 +1,13 @@
+<!--Component/nav-bar-2/nav-bar-2.wxml-->
+<!-- 导航栏主体 -->
+<view class="nav-bar" style="height:{{navBarHeight}}px; padding-top: {{statusBarHeight}}px;">
+  <view class="h-stack" hover-class="button-hover" style="padding-right: 20rpx;" bindtap="handleBack">
+    <view class="nav-title" style="color:{{color}}">{{title}}</view>
+    <image class="nav-back {{showBack ? 'visible' : 'hidden'}}" 
+     src="/images/ic_right.png" mode="aspectFit"/>
+  </view>
+  
+</view>
+
+ <!-- 占位视图 -->
+<view style="height:{{navBarHeight}}px; padding-top: {{statusBarHeight}}px;"></view>

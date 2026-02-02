@@ -1,0 +1,69 @@
+<!--pages/minePage/minePage.wxml-->
+<nav-bar title="个人信息中心" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+  <view class="v-stack items-bacgournd">
+    <view class="v-stack item-content" hover-class="item-hover">
+      
+        <!-- <view class="h-stack">
+          <button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+            <image class="avatar" src="{{userInfo2.avatarUrl}}"></image>
+          </button>
+          <view style="flex: 1;"></view>
+        </view>
+        <view class="title-label" style="padding-bottom: 32rpx;">微信用户</view>
+        <view class="subtitle-label" style="padding-bottom: 8rpx;">客户权限</view>
+        <view class="subtitle-label">{{iphoneNumber}}</view>
+         -->
+
+          <!-- 顶部用户信息 -->
+  <view class="user-header">
+    <image
+      class="avatar"
+      src="{{userInfo2.avatarUrl}}"
+      mode="aspectFill"
+    />
+    <view class="user-info">
+      <view class="username">微信用户</view>
+      <view class="tag">客户权限</view>
+    </view>
+  </view>
+
+  <!-- 手机号卡片 -->
+  <view class="phone-card">
+    <view class="phone-label">当前手机号码</view>
+    <view class="phone-number">{{iphoneNumber}}</view>
+  </view>
+
+
+    </view>
+  </view>
+
+      
+
+  <view class="v-stack items-bacgournd">
+    <view class="h-stack item-content"  hover-class="item-hover" bind:tap="onSelectedSwitch">
+      <image style="width: 52rpx; height: 52rpx;padding-right: 12rpx;" src='/images/ic_mine_switch_user.png' mode="aspectFit"/>
+      <view class="title-label" >
+        <button style="width: 500rpx;"   class="title-btn"   open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber">切换手机号</button>
+      </view>
+      
+
+      <view style="flex: 1;"></view>
+      <image src="/images/ic_right.png" mode="aspectFit" style="width: 56rpx; height: 56rpx;"/>
+    </view>
+    <!-- <view class="line-view"></view> -->
+    <!-- <view class="h-stack item-content" hover-class="item-hover" bind:tap="onSelectedOrderList">
+      <image style="width: 52rpx; height: 52rpx;padding-right: 12rpx;" src='/images/ic_mine_order_list.png' mode="aspectFit"/>
+      <view class="title-label">服务工单列表</view>
+      <view style="flex: 1;"></view>
+      <image src="/images/ic_right.png" mode="aspectFit" style="width: 56rpx; height: 56rpx;"/>
+    </view> -->
+  </view>
+
+  <view class="v-stack items-bacgournd">
+    <view class="h-stack item-content" hover-class="item-hover" bind:tap="onLogout">
+      <view style="flex: 1;"></view>
+      <view class="title-label">退出登录</view>
+      <view style="flex: 1;"></view>
+    </view>
+  </view>

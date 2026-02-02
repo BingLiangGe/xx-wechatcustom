@@ -1,0 +1,2 @@
+<!--pages/deliverPage/deliverPage.wxml-->
+<nav-bar title="送物" show-back="{{true}}" bind:back="onNavBack"></nav-bar>

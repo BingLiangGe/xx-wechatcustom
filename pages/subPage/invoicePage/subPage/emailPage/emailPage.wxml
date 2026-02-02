@@ -1,0 +1,12 @@
+<!--pages/subPage/invoicePage/subPage/emailPage/emailPage.wxml-->
+<nav-bar title="接收邮箱" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<view class="leave-background">
+    <!-- <textarea style="height: 376rpx;" placeholder="请输入接收电子发票的邮箱地址" value="{{email}}" bindinput="handleEmailValue"/> -->
+
+    <input class="input" type="text" value="{{email}}" placeholder="请输入接收电子发票的邮箱地址（必填）" bindinput="handleEmailValue"/>
+  </view>
+
+  
+
+  <view class="button-bar" hover-class="button-hover" style="margin-top: 32rpx;" bind:tap="onSubmitTap">确定</view>

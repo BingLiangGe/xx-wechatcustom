@@ -1,0 +1,110 @@
+/* pages/Lock/Lock.wxss */
+
+.swiper-background {
+  align-items: center;
+}
+
+.lock-room-title {
+  font-size: 64rpx;
+  color: #303336;
+  font-weight: 600;
+}
+
+.lock-sub-title {
+  font-size: 28rpx;
+  color: #9E9E9E;
+  font-weight: 500;
+}
+
+.lock-open {
+  width: 542rpx;
+  height: 542rpx;
+  background-position: center; 
+  background-repeat: no-repeat;
+  text-align: center;
+  background-size: 100% 542rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 39px;
+}
+.lock-open-img {
+  width: 542rpx;
+  height: 542rpx;
+  position: absolute;
+}
+
+.lock-open-title {
+  font-size: 34rpx;
+  color: white;
+  position: absolute;
+}
+
+.lock-hover {
+  color: #9ea3ac1c;
+  transform: scale(0.98);
+}
+
+.button-bar {
+  /* width: 50%; */
+  font-size: 34rpx;
+  background-color: white;
+  font-weight: 600;
+  padding-top:16rpx;
+  padding-bottom: 16rpx;
+  padding-left: 50rpx;
+  padding-right: 50rpx;
+  /* height: 50px; */
+  border-radius: 50rpx;
+  align-items: center;
+  text-align: center;
+  border: 2rpx solid #D7E2FF;
+  margin-left: 16rpx;
+  margin-right: 16rpx;
+}
+
+/* 临时密码 */
+.password-background {
+  width: 542rpx;
+  height: 542rpx;
+  border-radius: 100%;
+  background-color: white;
+  align-items: center;
+  /* padding: 28rpx 28rpx; */
+  margin-top: 30rpx;
+}
+
+.password-background-border {
+  width: 484rpx;
+  height: 484rpx;
+  border-radius: 100%;
+  background-color: white;
+  border: 2rpx solid #E9EDF6;
+  margin-top: 28rpx;
+  margin-left: 28rpx;
+  /* 实现垂直，水平居中 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.qrcode-background {
+  border: 8rpx solid #3F74F8; 
+  width: 300rpx; 
+  height: 300rpx; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center;
+  border-radius: 40rpx;
+}
+
+.password-title {
+  font-size: 80rpx;
+  color: #3F74F8;
+}
+
+.qrcode-tips {
+  font-size: 40rpx;
+  color: #3F74F8;
+  font-weight: 600;
+}

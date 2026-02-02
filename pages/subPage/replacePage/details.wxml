@@ -1,0 +1,53 @@
+<!--pages/subPage/publicPage/publicPage.wxml-->
+<nav-bar title="返回" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<view class="list">
+    <view style="padding: 10rpx;">
+        <view class="item"  >
+        <view class="ta-item">
+          <view class="left">酒店名称</view>
+          <view class="right">{{extensionRoom.store.name}}</view>
+        </view>
+         <view class="ta-item">
+          <view class="left">房间号</view>
+          <view class="right">{{extensionRoom.room.nickNum}}</view>
+        </view>
+        <view class="ta-item">
+          <view class="left">房间型</view>
+          <view class="right">{{extensionRoom.room.cleanState}}</view>
+        </view>
+        
+        
+
+        <view class="ta-item">
+          <view class="left">申请时间</view>
+          <view class="right">{{extensionRoom.createTime}}</view>
+        </view>
+
+        <view class="ta-item">
+          <view class="left">换房原因</view>
+          <view class="right">{{extensionRoom.reason}}</view>
+        </view>
+        
+        <view class="ta-item">
+          <view class="left">审核状态</view>
+          <view class="right" wx:if="{{extensionRoom.status==1}}">审核通过</view>
+          <view class="right" wx:if="{{extensionRoom.status==0}}">正在审核中</view>
+        </view>
+
+
+        <view class="ta-item" wx:if="{{extensionRoom.status=='1'}}">
+          <view class="left">审核人</view>
+          <view class="right">{{extensionRoom.updateBy}}</view>
+        </view>
+
+        <view class="ta-item" wx:if="{{extensionRoom.status=='1'}}">
+          <view class="left">审核时间</view>
+          <view class="right">{{extensionRoom.updateTime}}</view>
+        </view>
+      </view>
+      </view>
+  </view>
+  
+
+   

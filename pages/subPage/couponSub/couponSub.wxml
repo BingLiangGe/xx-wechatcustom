@@ -1,0 +1,19 @@
+<!--pages/subPage/couponSub/couponSub.wxml-->
+<nav-bar title="权益券" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<view class="coupon-background-view v-stack" style="margin-top: 40rpx;">
+  <view class="h-stack coupon-header">
+    <view style="font-size: 34rpx; color: #9E9E9E; padding-right: 20rpx;">券码:</view>
+    <view style="font-size: 24rpx; color: #303336;">{{qrcodeContent}}</view>
+    <view style="flex: 1;"></view>
+    <!-- <view style="font-size: 34rpx; color: #4D4F55; "bind:tap="onCopyCouponCode">复制券码</view> -->
+  </view>
+  <image style="height: 8rpx; width: 100%;" src="/images/Union.png" mode="scaleToFill"/>
+
+  <view class="v-stack" style="align-items: center; padding-top: 60rpx;">
+    <qrcodeCanvas width='352' content="{{qrcodeContent}}"></qrcodeCanvas>
+    <!-- <image style="width: 352rpx; height: 352rpx; padding-top: 60rpx;" src="/images/qrcode.png" mode="aspectFit"/> -->
+    <view class="coupon-expired-date" style="font-size: 20rpx;">{{coupon.beginTime}}至{{coupon.endTime}}</view>
+  </view>
+  
+</view>

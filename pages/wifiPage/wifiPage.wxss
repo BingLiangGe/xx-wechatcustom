@@ -1,0 +1,48 @@
+/* pages/subPage/wifiPage/wifiPage.wxss */
+
+.wifi-title {
+  font-size: 34rpx;
+  color: #9E9E9E;
+  font-weight: 600;
+  text-align: center;
+  padding-top: 32rpx;
+}
+
+.wifi-name {
+  font-size: 64rpx;
+  color: #303336;
+  text-align: center;
+  padding-top: 32rpx;
+  font-weight: 600;
+}
+
+.wifi-value {
+  font-size: 64rpx;
+  color: #3F74F8;
+  font-weight: 600;
+  border-bottom: 2rpx solid #9E9E9E;
+  padding-left: 6rpx;
+  padding-right: 6rpx;
+  margin-left: 10rpx;
+  margin-right: 10rpx;
+}
+
+.button-bar {
+  /* width: 50%; */
+  font-size: 34rpx;
+  background-color: white;
+  color: #4D4F55;
+  font-weight: 600;
+  padding-top: 16rpx;
+  padding-bottom: 16rpx;
+  padding-left: 50rpx;
+  padding-right: 50rpx;
+  /* height: 50px; */
+  border-radius: 50rpx;
+  align-items: center;
+  text-align: center;
+  border: 2rpx solid #D7E2FF;
+  margin-left: 16rpx;
+  margin-right: 16rpx;
+}
+

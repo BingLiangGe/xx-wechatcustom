@@ -1,0 +1,58 @@
+<!--pages/subPage/replacePage/replacePage.wxml-->
+<nav-bar title="需要换房" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<scroll-view class="scroll-page" scroll-y="true" style="height: {{safeHeight}}px;">
+  <view class="v-stack items-bacgournd">
+    <view class="h-stack item-content">
+      <view class="title-label">酒店名称</view>
+      <view style="flex: 1;"></view>
+		  <view class="subtitle-label">{{sleectRoomData.store.name}}</view>
+    </view>
+    <view class="line-view"></view>
+    <view class="h-stack item-content">
+      <view class="title-label">房号</view>
+      <view style="flex: 1;"></view>
+		  <view class="subtitle-label">{{sleectRoomData.room.nickNum}}</view>
+    </view>
+    <view class="line-view"></view>
+    <view class="h-stack item-content">
+      <view class="title-label">入住时段</view>
+      <view style="flex: 1;"></view>
+		  <!-- <view class="subtitle-label">2025-03-12至2025-03-13</view> -->
+      <view class="subtitle-label" style="font-size: 25rpx;">{{sleectRoomData.liveInAt}}至{{sleectRoomData.liveOutAt}}</view>
+    </view>
+    <view class="line-view"></view>
+    <view class="h-stack item-content" bind:tap="onReplae">
+      <view class="title-label">换房原因</view>
+      <view style="flex: 1;"></view>
+      <view class="subtitle-label">{{selectedReplace.name}}</view>
+      <image src="/images/ic_right.png" mode="aspectFit" style="width: 56rpx; height: 56rpx;"/>
+    </view>
+  </view>
+  <view class="h-stack" style="padding-left: 32rpx; padding-top: 36rpx; padding-bottom: 20rpx;">
+    <view class="title-label">备注留言</view>
+    <view style="flex: 1;"></view>
+  </view>
+  <view class="leave-background">
+    <textarea style="height: 376rpx;" placeholder="请输入备注留言" value="{{remark}}" bindinput="handleRemarkValue"/>
+  </view>
+
+  <view class="button-bar" bind:tap="submitReplaceRoom" hover-class="button-hover" style="margin-top: 32rpx;">立即预约</view>
+</scroll-view>
+
+
+<sheetModal 
+  show="{{showModal}}"
+  bind:confirm="onConfirm"
+  bind:cancel="onCancel"
+  bind:close="hiddenModal">
+  <view slot="sheetView" class="v-stack" style="padding-top: 20rpx; padding-right: 32rpx; padding-left: 32rpx; text-align: left; width: 100%;">
+  <block wx:for="{{replaceItems}}" wx:key="index" wx:for-item="item">
+    <view class="h-stack" style="padding-bottom: 16rpx; padding-top: 16rpx;" hover-class="modal-hover-title" bind:tap="onSelectedReplace" data-item="{{item}}">
+      <image style="width: 48rpx; height: 48rpx; padding-right: 20rpx;" src="{{item.id === tempSelectedReplace.id ? '/images/ic_check_box.png' : '/images/ic_unchecked.png'}}" mode="aspectFit"/>
+      <view style="font-size: 34rpx; color: #303336;"  >{{item.name}}</view>
+      <view style="flex: 1;"></view>
+    </view>
+  </block>
+  </view>
+</sheetModal>

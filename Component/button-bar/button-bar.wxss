@@ -1,0 +1,44 @@
+/* Component/button-bar/button-bar.wxss */
+
+/*横向布局  */
+.h-stack{
+  /* height: 100rpx; */
+  display: flex;
+  /*row 横向  column 列表  */
+  flex-direction: row;
+  align-items: center;
+}
+
+.button-content {
+  /* width: 40%; */
+  height: 120rpx;
+  /* padding-left: 32rpx;
+  padding-right: 32rpx; */
+  background-color: white;
+  border-radius: 40rpx;
+  margin-left: 16rpx;
+  margin-right: 16rpx;
+  margin-top: 10rpx;
+  margin-bottom: 10rpx;
+}
+
+.button-hover {
+  background-color: #9ea3ac1c;
+  transform: scale(0.98);
+}
+.button-icon {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 34rpx;
+}
+
+.button-title {
+  font-size: 30rpx;
+  color: #303336;
+  /* padding-left: 20rpx; */
+}
+
+.button-right {
+  width: 48rpx;
+  height: 48rpx;
+}

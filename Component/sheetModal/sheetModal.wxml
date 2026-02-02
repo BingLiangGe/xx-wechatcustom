@@ -1,0 +1,14 @@
+<!--Component/sheetModal/sheetModal.wxml-->
+<view wx:if="{{show}}" class="modal-mask" bind:tap="onClose">
+  <view class="modal-content" style="width: {{width}}px;" catch:tap="stopEvent">
+    <view class="v-stack">
+      <view class="action-buttons" >
+      <view class="button-bar" hover-class="button-hover"  wx:if="{{showCancel}}" bind:tap="onCancel">{{cancelText}}</view>
+      <view style="flex: 1;"></view>
+      <view class="button-bar" hover-class="button-hover" bind:tap="onConfirm">{{confirmText}}</view>
+    </view>
+
+    <slot name="sheetView" style="padding-top: 32rpx;"></slot>
+  </view>
+  </view>
+</view>

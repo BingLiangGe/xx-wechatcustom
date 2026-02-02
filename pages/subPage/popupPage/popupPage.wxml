@@ -1,0 +1,57 @@
+<!--pages/subPage/popupPage/popupPage.wxml-->
+<nav-bar title="实验室" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<!-- <button bindtap="chooseImage">选择图片</button>
+<button bindtap="processImage">处理图片</button>
+<canvas canvas-id="ditherCanvas" style="width:300px;height:300px"/> -->
+
+
+<view class="h-stack">
+  <view style="flex: 1;"></view>
+  <view class="item-content-image">
+    <qrcodeCanvas width='300' content="{{qrcontent}}"></qrcodeCanvas>
+  </view>  
+  <view style="flex: 1;"></view>
+</view>
+
+<view class="v-stack" style="width: {{screenWidth}}px; text-align: center; margin-top: 60rpx; margin-left: 40rpx;">
+  <view class="button-bar" hover-class="button-hover" style="width: 80%;" bind:tap="onUpdateQrcode">刷新二维码</view>
+  <view class="button-bar" hover-class="button-hover" style="width: 80%;" bind:tap="onShowToast">Toast</view>
+  <view class="button-bar" hover-class="button-hover" style="width: 80%;" bind:tap="onShowPopup">Popup</view>
+  <view class="button-bar" hover-class="button-hover" style="width: 80%;" bind:tap="onShowModal">Modal</view>
+  <view class="button-bar" hover-class="button-hover" style="width: 80%;" bind:tap="onShowModal2">Modal2</view>
+</view>
+<cardPopup show="{{showPopup}}" status='1' type='ble'  bind:close="hiddenPopup"></cardPopup>
+<toast show="{{showToast}}" status='2' bind:close="hiddenToast"></toast>
+
+<customModal 
+  show="{{showModal2}}"
+  bind:confirm="onConfirm"
+  bind:cancel="onCancel">
+  <view slot="views" class="v-stack" style="padding-top: 32rpx; padding-right: 32rpx; padding-left: 32rpx;">
+    <text class="modal-title">提示</text>
+    <view style="height: 20rpx;"></view>
+    <text class="modal-subtitle">确认离店将无法使用该门店住中服务，是否离开</text>
+  </view>
+</customModal>
+
+<customModal 
+  show="{{showModal}}"
+  bind:confirm="onConfirm"
+  bind:cancel="onCancel">
+  <view slot="views" class="v-stack" style="padding-top: 60rpx; padding-right: 32rpx; padding-left: 32rpx; text-align: center;">
+    <view class="h-stack">
+      <view style="flex: 1;"></view>
+      <image style="width: 48rpx; height: 48rpx; padding-right: 20rpx;" src="/images/ic_unchecked.png" mode="aspectFit"/>
+      <view style="font-size: 34rpx; color: #303336;">其他卡</view>
+      <view style="flex: 1;"></view>
+    </view>
+    <view style="height: 30rpx;"></view>
+    <view class="h-stack">
+      <view style="flex: 1;"></view>
+      <image style="width: 48rpx; height: 48rpx; padding-right: 20rpx;" src="/images/ic_check_box.png" mode="aspectFit"/>
+      <view style="font-size: 34rpx; color: #303336;">身份证</view>
+      <view style="flex: 1;"></view>
+    </view>
+  </view>
+</customModal>

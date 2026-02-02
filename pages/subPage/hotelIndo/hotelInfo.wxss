@@ -1,0 +1,139 @@
+/* pages/subPage/hotelIndo/hotelInfo.wxss */
+.store-background {
+  background-color: white;
+  border-radius: 40rpx;
+  
+  border: 2rpx solid rgba(217, 223, 236, 0.6);
+  height: 192rpx;
+  margin-left: 32rpx;
+  margin-right: 32rpx;
+  margin-bottom: 30rpx;
+}
+
+.store-info {
+  padding-left: 30rpx;
+  padding-top: 32rpx;
+  padding-bottom: 32rpx;
+  padding-right: 30rpx;
+}
+
+.store-image {
+  width: 128rpx;
+  height: 128rpx;
+  border: 2rpx solid rgba(217, 223, 236, 0.6);
+  border-radius: 20rpx;
+}
+
+.store-name {
+  font-size: 34rpx;
+  color: #303336;
+}
+
+.star-img {
+  padding-top: 16rpx;
+  padding-left: 8rpx;
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.srore-content-background {
+  background-color: white;
+  border-radius: 40rpx;
+  border: 2rpx solid rgba(217, 223, 236, 0.6);
+  height: 192rpx;
+}
+
+.selected-bar-select {
+  font-size: 28rpx;
+  text-align: center;
+  align-items: center;
+  color: #1757ec;
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+}
+
+.line-view-select {
+  border-bottom: 6rpx solid  #1757ec;
+  width: 48rpx;
+  /* padding-top: 10rpx; */
+}
+
+.selected-bar {
+  font-size: 28rpx;
+  text-align: center;
+  align-items: center;
+  color: #4D4F55;
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+  /* padding-bottom: 20rpx; */
+}
+
+.line-view {
+  border-bottom: 6rpx solid  #eff2f800;
+  width: 48rpx;
+  /* padding-top: 10rpx; */
+}
+
+.content-item {
+  /* height: 300px; */
+  padding: 20rpx;
+  /* border-bottom: 1rpx solid #eee; */
+}
+
+.content-name {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #4D4F55;
+  padding-top: 32rpx;
+  padding-bottom: 16rpx;
+  padding-left: 12rpx;
+}
+
+.content-value {
+  font-size: 28rpx;
+  font-weight: 400;
+  color: #303336;
+  padding-left: 12rpx;
+  padding-right: 12rpx;
+  text-indent: 2em;
+  line-height: 1.0;
+}
+
+
+.button-item {
+  font-size: 34rpx;
+  background-color: #3F74F8;
+ 
+  padding-left: 50rpx;
+  padding-right: 50rpx;
+  height: 100rpx;
+  border-radius: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #D7E2FF;
+  margin-left: 16rpx;
+  margin-right: 16rpx;
+}
+
+.bottom-title {
+  font-size: 34rpx;
+  color: #ffffff;
+}
+
+.button-hover {
+  background-color: #3f73f83b;
+  transform: scale(0.98);
+}
+
+.consult-button {
+  align-items: center;
+}
+.consult-button-img {
+  width: 72rpx;
+  height: 72rpx;
+}
+.consult-button-title {
+  font-size: 24rpx;
+  color: #9E9E9E;
+}

@@ -1,0 +1,18 @@
+<!--pages/subPage/publicPage/publicPage.wxml-->
+<nav-bar title="" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<view class="v-stack swiper-background" >
+  <view class="lock-room-title">{{publicDevice.name}}</view>
+  <!-- <view class="lock-sub-title">分钟内有效</view> -->
+  <view class="password-background">
+    <view class="password-background-border">
+      <view  class="qrcode-background">
+        <qrcodeCanvas width='275' content="{{qrcodeContent}}"></qrcodeCanvas>
+      </view>
+    </view>
+  </view>
+  <view class="qrcode-tips" style="margin-top: 60rpx;">请对准扫码区</view>
+  <view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;  width: {{screenWidth - 16}}px;">
+    <view class="button-bar" style="width: 100%; margin-top: 80rpx;" bind:tap="getOrderPasswordQrcode">刷新</view>
+  </view>
+</view>

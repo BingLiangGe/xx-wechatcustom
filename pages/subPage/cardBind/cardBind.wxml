@@ -1,0 +1,102 @@
+<!--pages/subPage/cardBind/cardBind.wxml-->
+<nav-bar title="卡证绑定" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<block wx:if="{{cards.length > 0}}"> 
+  <scroll-view class="scroll-page" scroll-y="true" style="height: {{safeHeight}}px;">
+  <!-- <view class="v-stack"> -->
+  <block wx:for="{{cards}}" wx:key="index" wx:for-item="card">
+    <view style="width: {{screenWidth - 32}}px; height: 452rpx;">
+      <view class="card-content">
+        <image class="card-background-img" style="width: 100%; height: 452rpx;" src="{{card.type === 1 ? '/images/ic_card_1.png' : '/images/ic_card_2.png'}}" mode="scaleToFill"/>
+        <view class="v-stack card-content-title" style="width: 100%;">
+          <view class="v-stack card-content-top" style="width: 100%;">
+            <image class="card-img" src="{{card.type === 1 ? '/images/ic_card_user.png' : '/images/ic_card_id.png'}}" mode="aspectFit"/>
+            <view class="h-stack">
+              <view class="card-title">{{card.type === 1 ? '身份证' : '其他卡'}}</view>
+              <view style="flex: 1;"></view>
+              <block wx:if="{{card.id != 0}}">
+                <image class="type-image" src="{{card.createType === 1 ? '/images/ic_ble_3.png' : '/images/ic_nfc_type.png'}}" mode="aspectFit"/>
+                <view class="type-title">已绑定</view>
+              </block>
+              
+            </view>
+            
+          </view>
+          <block wx:if="{{card.id != 0}}">
+            <view class="card-content-title2">卡号：{{card.content}}</view>
+            <view class="card-content-title2">有效期：{{card.expireTime}}</view>
+          </block>
+          
+          <view style="flex: 1;"></view>
+          <view wx:if="{{editing === true}}" class="h-stack card-bottom">
+            <view class="card-button-bar" style="width: 90%; margin-left: 32rpx; margin-right: 32rpx;" bind:tap="onDeleteCard" data-card="{{card}}">删除卡片</view>
+          </view>
+          <view wx:else class="h-stack card-bottom" style="text-align: center;">
+            <block wx:if="{{card.id != 0}}">
+              <view class="card-button-bar" style="width: {{screenWidth - 64}}px; margin-left: 32rpx; margin-right: 32rpx;" bind:tap="onDeleteCard" data-card="{{card}}">解除绑定</view>
+            </block>
+            <block wx:else>
+              <view class="card-button-bar" style="width: 50%; margin-left: 32rpx;" bind:tap="onBLEBind" data-card="{{card}}">蓝牙绑定</view>
+              <view class="card-button-bar" style="width: 50%; margin-right: 32rpx;" bind:tap="onNFCBind" data-card="{{card}}">NFC绑定</view>
+            </block>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+  <view style="height: 90px;"></view>
+</scroll-view>
+<!-- <view class="bottom-bar h-stack" style="padding-top: 16rpx; border-top: 2rpx solid #D7E2FF">
+  <view class="button-item" style="width: 50%; margin-left: 32rpx;" bind:tap="addNewCard">
+    <image src="/images/ic_add.png" mode="aspectFit" style="width: 56rpx; height: 56rpx;"/>
+    <view>新增</view>
+  </view>
+  <view class="button-item" style="width: 50%; margin-right: 32rpx;" bind:tap="onEditCard">
+    <image src="{{editing ? '/images/ic_close.png' : '/images/ic_edit.png'}}" mode="aspectFit" style="width: 56rpx; height: 56rpx;"/>
+    <view>{{editing ? '取消编辑' : '编辑'}}</view>
+  </view>
+</view> -->
+</block>
+
+<block wx:else>
+  <view class="v-stack" style="height: {{safeHeight}}px; align-items: center; justify-content: center;">
+    <image style="width: 254rpx; height: 254rpx;" src="/images/ic_nodata_card.png" mode="aspectFit"/>
+    <view style="font-size: 28rpx; font-weight: 500; color: #9E9E9E; padding-top: 8rpx;">可以去新增卡证哦</view>
+    <view style="height: 150px;"></view>
+  </view>
+
+  <view class="bottom-bar h-stack" style="padding-top: 16rpx; border-top: 2rpx solid #D7E2FF">
+  <view class="button-item" style="width: 90%; margin-left: 32rpx; margin-right: 32rpx;" bind:tap="addNewCard">
+    <image src="/images/ic_add.png" mode="aspectFit" style="width: 56rpx; height: 56rpx;"/>
+    <view>新增</view>
+  </view>
+</view>
+</block>
+
+
+
+
+<customModal 
+  show="{{showModal}}"
+  bind:confirm="onConfirm"
+  bind:cancel="onCancel">
+  <view slot="views" class="v-stack" style="padding-top: 60rpx; padding-right: 32rpx; padding-left: 32rpx; text-align: center;">
+    <view class="h-stack" bind:tap="selectedCard" data-card="M1">
+      <view style="flex: 1;"></view>
+      <image style="width: 48rpx; height: 48rpx; padding-right: 20rpx;" src="{{selectedCard === 'M1' ? '/images/ic_check_box.png' : '/images/ic_unchecked.png'}}" mode="aspectFit"/>
+      <view style="font-size: 34rpx; color: #303336;">其他卡</view>
+      <view style="flex: 1;"></view>
+    </view>
+    <view style="height: 30rpx;"></view>
+    <view class="h-stack" bind:tap="selectedCard" data-card="ID">
+      <view style="flex: 1;"></view>
+      <image style="width: 48rpx; height: 48rpx; padding-right: 20rpx;" src="{{selectedCard === 'ID' ? '/images/ic_check_box.png' : '/images/ic_unchecked.png'}}" mode="aspectFit"/>
+      <view style="font-size: 34rpx; color: #303336;">身份证</view>
+      <view style="flex: 1;"></view>
+    </view>
+  </view>
+</customModal>
+
+<cardPopup show="{{popup.show}}" status="{{popup.status}}" type="{{popup.type}}"  bind:close="hiddenPopup"></cardPopup>
+
+<toast show="{{toast.show}}" status='{{toast.status}}' bind:close="hiddenToast"></toast>

@@ -1,0 +1,9 @@
+<!--Component/datetimePicker/datetimePicker.wxml-->
+<picker class="picker-content"
+  mode="multiSelector" 
+  range="{{dateTimeArray}}"
+  value="{{dateTimeIndex}}"
+  bindchange="bindDateTimeChange"
+>
+  <slot></slot>
+</picker>

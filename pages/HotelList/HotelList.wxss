@@ -1,0 +1,26 @@
+/* pages/HotelList/HotelList.wxss */
+
+.items-bacgournd {
+  background-color: rgb(255, 255, 255);
+  border-radius: 40rpx;
+  margin-left: 30rpx;
+  margin-right: 30rpx;
+  margin-top: 30rpx;
+}
+
+.item-content {
+  height: 90rpx;
+  padding-left: 40rpx;
+  padding-right: 40rpx;
+}
+
+.item-title {
+  font-size: 30rpx;
+  color: #4D4F55;
+  font-weight: 400;
+}
+
+.item-right-img {
+  width: 56rpx;
+  height: 56rpx;
+}

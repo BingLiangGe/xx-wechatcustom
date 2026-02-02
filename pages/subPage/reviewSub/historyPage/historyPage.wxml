@@ -1,0 +1,52 @@
+<!--pages/subPage/reviewSub/historyPage/historyPage.wxml-->
+<nav-bar title="历史评价" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<view wx:if="{{listData.length >0}}">
+
+  <view class="comment-card" wx:for="{{listData}}" wx:key="id">
+
+<!-- 顶部：头像 + 用户名 + 日期 -->
+<view class="header">
+  <image class="avatar" src="/images/image.jpg"></image>
+
+  <view class="user-info">
+    <text class="username">匿名用户</text>
+
+    <view class="rate-row">
+      <view class="stars">
+        <text wx:for="{{item.score}}" wx:key="index" class="star">★</text>
+      </view>
+     
+    </view>
+  </view>
+
+  <text class="date">{{item.createTime}}</text>
+</view>
+
+<!-- 评论内容 -->
+<view class="content">
+  <view class="line">
+    <text class="label">{{item.content}}</text>
+    <!-- <text class="text">性价比挺高，看上去挺高档</text> -->
+  </view>
+
+  <!-- <view class="line">
+    <text class="label">早餐：</text>
+    <text class="text">早餐挺高，专门吃了一份面，味道相当哇塞</text>
+  </view>
+
+  <view class="line">
+    <text class="label">wifi：</text>
+    <text class="text">挺快，不用输入密码</text>
+  </view> -->
+</view>
+
+</view>
+
+
+</view>
+<view wx:else class="v-stack" style="height: {{safeHeight}}px; align-items: center; justify-content: center;">
+    <image style="width: 254rpx; height: 254rpx;" src="/images/ic_nodata_evaluation.png" mode="aspectFit"/>
+    <view style="font-size: 28rpx; font-weight: 500; color: #9E9E9E; padding-top: 8rpx;">暂时还没有评价哦</view>
+    <view style="height: 150px;"></view>
+</view>

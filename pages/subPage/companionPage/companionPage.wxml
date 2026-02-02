@@ -1,0 +1,18 @@
+<!--pages/subPage/companionPage/companionPage.wxml-->
+<nav-bar title="同住人列表" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<view class="v-stack items-bacgournd" wx:for="{{commonPersonList}}" wx:key="id">
+  <view class="v-stack item-content" hover-class="item-hover">
+    <view class="title-label" style="padding-bottom: 32rpx;">微信用户</view>
+    <view class="subtitle-label" style="padding-bottom: 8rpx;">客户权限</view>
+    <view class="subtitle-label">{{item}}</view>
+  </view>
+</view>
+
+<!-- <view class="v-stack items-bacgournd">
+  <view class="v-stack item-content" hover-class="item-hover">
+    <view class="title-label" style="padding-bottom: 32rpx;">微信用户</view>
+    <view class="subtitle-label" style="padding-bottom: 8rpx;">客户权限</view>
+    <view class="subtitle-label">{{iphoneNumber}}</view>
+  </view>
+</view> -->

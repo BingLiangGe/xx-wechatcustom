@@ -1,0 +1,36 @@
+<nav-bar title="返回" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+
+<view class="v-stack swiper-background" >
+        <view class="lock-room-title">308房间</view>
+        <view class="lock-sub-title">时效密码开锁</view>
+        <view class="lock-sub-title">5分钟内有效</view>
+        <view class="password-background">
+          <view class="password-background-border">
+            <block wx:if="{{keyType === 1}}">
+              <view class="password-title" style="align-items: center;text-align: center;">*{{passwordInfo}}</view>
+            </block> 
+            <block wx:else>
+            <view  class="qrcode-background">
+              <qrcodeCanvas width='275' content="{{qrcodeContent}}"></qrcodeCanvas>
+            </view>
+              
+            </block>
+          </view>
+        </view>
+        <block  wx:if="{{keyType === 1}}">
+          <view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx; margin-top: 80px; width: {{screenWidth - 16}}px;">
+            <view class="button-bar" style="width: 50%;" bind:tap="copyPassword">复制密码</view>
+            <view class="button-bar" style="width: 50%;" bind:tap="getOrderPassword">重新获取</view>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="qrcode-tips" style="margin-top: 60rpx;">请对准扫码区</view>
+          <!-- <view style="flex: 1;"></view> -->
+          <view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;  width: {{screenWidth - 16}}px;">
+            <view class="button-bar" style="width: 100%; margin-top: 80rpx;" bind:tap="getOrderPassword">刷新</view>
+          </view>
+          
+        </block>
+        
+      </view>

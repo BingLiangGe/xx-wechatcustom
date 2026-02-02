@@ -1,0 +1,5 @@
+/* Component/datetimePicker/datetimePicker.wxss */
+
+.picker-content {
+  width: 100%;
+}

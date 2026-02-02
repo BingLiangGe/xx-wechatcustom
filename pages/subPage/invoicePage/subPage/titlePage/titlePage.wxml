@@ -1,0 +1,25 @@
+<!--pages/subPage/invoicePage/subPage/titlePage/titlePage.wxml-->
+<nav-bar title="发票抬头" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<view class="v-stack items-bacgournd">
+  <block wx:for="{{billCompanyList}}" wx:key="index" wx:for-item="title">
+    <view class="h-stack item-content" bind:tap="onSelectTitle" data-id='{{title}}'>
+      <view class="v-stack">
+        <view class="item-title">{{title.name}}</view>
+        <view class="item-subtitle" style="padding-top: 12rpx;">税号：{{title.taxNumber}}</view>
+      </view>
+      <view style="flex: 1;"></view>
+      <image wx:if="{{selectedTitle.id === title.id}}" class="item-right-img" src="/images/ic_selected.png" mode="aspectFit"/>
+    </view>
+    <view class="line-view" wx:if="{{titles.length-1 > index}}" hidden="{{titles.length === index}}"></view>
+  </block>
+</view>
+
+<view class="bottom-bar h-stack" style="padding-top: 16rpx; border-top: 2rpx solid #D7E2FF">
+  <view class="button-item" hover-class="button-hover" style="width: 50%; margin-left: 32rpx;" bind:tap="importInvoice">
+    <view class="bottom-title" >导入微信发票</view>
+  </view>
+  <view class="button-item" hover-class="button-hover" style="width: 50%; margin-right: 32rpx;" bind:tap="onAddTitle">
+    <view class="bottom-title">添加发票抬头</view>
+  </view>
+</view>

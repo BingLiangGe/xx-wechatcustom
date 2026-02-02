@@ -1,0 +1,57 @@
+<!--pages/subPage/publicPage/publicPage.wxml-->
+<nav-bar title="返回" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<view class="list">
+    <view style="padding: 10rpx;">
+        <view class="item"  >
+        <view class="ta-item">
+          <view class="left">公司名称</view>
+          <view class="right">{{billRecord.billCompany.name}}</view>
+        </view>
+         <view class="ta-item">
+          <view class="left">税号</view>
+          <view class="right">{{billRecord.billCompany.taxNumber}}</view>
+        </view>
+        <view class="ta-item">
+          <view class="left">公司地址</view>
+          <view class="right">{{billRecord.billCompany.address}}</view>
+        </view>
+        <view class="ta-item">
+          <view class="left">公司电话</view>
+          <view class="right">{{billRecord.billCompany.companyPhone}}</view>
+        </view>
+        <view class="ta-item">
+          <view class="left">开户银行</view>
+          <view class="right">{{billRecord.billCompany.bankName}}</view>
+        </view>
+        <view class="ta-item">
+          <view class="left">银行卡号</view>
+          <view class="right">{{billRecord.billCompany.bankCardNumber}}</view>
+        </view>
+
+        <view class="ta-item">
+          <view class="left">申请时间</view>
+          <view class="right">{{billRecord.createTime}}</view>
+        </view>
+        <view class="ta-item">
+          <view class="left">审核状态</view>
+          <view class="right" wx:if="{{billRecord.status==1}}">审核通过</view>
+          <view class="right" wx:if="{{billRecord.status==0}}">正在审核中</view>
+        </view>
+
+
+        <view class="ta-item" wx:if="{{extensionRoom.status=='1'}}">
+          <view class="left">审核人</view>
+          <view class="right">{{extensionRoom.updateBy}}</view>
+        </view>
+
+        <view class="ta-item" wx:if="{{extensionRoom.status=='1'}}">
+          <view class="left">审核时间111122</view>
+          <view class="right">{{extensionRoom.updateTime}}</view>
+        </view>
+      </view>
+      </view>
+  </view>
+  
+
+   

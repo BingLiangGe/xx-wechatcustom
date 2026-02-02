@@ -1,0 +1,14 @@
+<!--Component/customModal/customModal.wxml-->
+
+<view wx:if="{{show}}" class="modal-mask" bind:tap="onClose">
+  <view class="modal-content" catch:tap="stopEvent">
+  <view class="v-stack" style="width: 592rpx; text-align: center;">
+    <slot name="views" style="padding-top: 32rpx;"></slot>
+    
+    <view class="action-buttons" style="width: 560rpx; margin-left: 16rpx; position: absolute; bottom: 32rpx;">
+      <view class="button-bar" hover-class="button-hover" style="width: 50%;" wx:if="{{showCancel}}" bind:tap="onCancel">{{cancelText}}</view>
+      <view class="button-bar" hover-class="button-hover" style="width: 50%;"  bind:tap="onConfirm">{{confirmText}}</view>
+    </view>
+  </view>
+  </view>
+</view>

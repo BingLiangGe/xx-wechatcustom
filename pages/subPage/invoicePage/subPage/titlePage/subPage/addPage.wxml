@@ -1,0 +1,56 @@
+<!--pages/subPage/invoicePage/subPage/titlePage/subPage/addPage.wxml-->
+<nav-bar title="添加发票抬头" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<scroll-view class="scroll-page" scroll-y="true" style="height: {{safeHeight}}px; width: {{screenWidth}}px;">
+ <!-- 公司名称 -->
+  <view class="h-stack header-content">
+    <view class="title-label">公司名称</view>
+    <view style="flex: 1;"></view>
+  </view>
+  <view class="leave-background">
+    <input class="input" type="text" value="{{remark}}" placeholder="抬头名称（必填）" bindinput="handleNameValue"/>
+  </view>
+<!-- 税号 -->
+  <view class="h-stack header-content">
+    <view class="title-label">税号</view>
+    <view style="flex: 1;"></view>
+  </view>
+  <view class="leave-background">
+    <input class="input" type="text" value="{{remark}}" placeholder="纳税人识别号（必填）" bindinput="handleTaxNumberValue"/>
+  </view>
+  <!-- 单位地址 -->
+  <view class="h-stack header-content">
+    <view class="title-label">单位地址</view>
+    <view style="flex: 1;"></view>
+  </view>
+  <view class="leave-background">
+    <input class="input" type="text" value="{{remark}}" placeholder="公司地址（选填）" bindinput="handleAddressValue"/>
+  </view>
+  <!-- 电话号码 -->
+  <view class="h-stack header-content">
+    <view class="title-label">电话号码</view>
+    <view style="flex: 1;"></view>
+  </view>
+  <view class="leave-background">
+    <input class="input" type="text" value="{{remark}}" placeholder="公司电话（选填）" bindinput="handleCompanyPhoneValue"/>
+  </view>
+  <!-- 开户银行 -->
+  <view class="h-stack header-content">
+    <view class="title-label">开户银行</view>
+    <view style="flex: 1;"></view>
+  </view>
+  <view class="leave-background">
+    <input class="input" type="text" value="{{remark}}" placeholder="开户银行（选填）" bindinput="handleBankNameValue"/>
+  </view>
+  <!-- 银行账户 -->
+  <view class="h-stack header-content">
+    <view class="title-label">银行账户</view>
+    <view style="flex: 1;"></view>
+  </view>
+  <view class="leave-background">
+    <input class="input" type="text" value="{{remark}}" placeholder="银行账户（选填）" bindinput="handleBankCardNumberValue"/>
+  </view>
+
+  <view class="button-bar" hover-class="button-hover" style="margin-top: 32rpx;" bind:tap="onSubmitTap">保存</view>
+  <view style="height: 80rpx;"></view>
+</scroll-view>

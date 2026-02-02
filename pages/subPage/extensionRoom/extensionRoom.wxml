@@ -1,0 +1,59 @@
+<!--pages/subPage/continuePage/continuePage.wxml-->
+<nav-bar title="返回续住列表" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<scroll-view class="scroll-page" scroll-y="true" style="height: {{safeHeight}}px;">
+  <view class="v-stack items-bacgournd">
+    <view class="h-stack item-content">
+      <view class="title-label">酒店名称</view>
+      <view style="flex: 1;"></view>
+		  <view class="subtitle-label">{{userInfo[0].store.name}}</view>
+    </view>
+    
+    <view class="line-view"></view>
+
+    
+
+    <picker bindchange="bindPickerChange" value="{{roomIndex}}" range="{{roomArray}}">
+    <view class="picker">
+
+      <view class="h-stack item-content">
+      <view class="title-label">房号</view>
+      <view style="flex: 1;"></view>
+		  <view class="subtitle-label">{{roomArray[roomIndex]}}</view>
+      <image src="/images/ic_right.png" mode="aspectFit" style="width: 48rpx; height: 48rpx;"/>
+    </view>
+    </view>
+  </picker>
+
+
+
+    <view class="line-view"></view>
+    <view class="h-stack item-content">
+      <view class="title-label">入住时段</view>
+      <view style="flex: 1;"></view>
+		  <view class="subtitle-label" style="font-size: 25rpx;">{{sleectRoomData.liveInAt}}至{{sleectRoomData.liveOutAt}}</view>
+    </view>
+    <view class="line-view"></view>
+
+    <datetimePicker
+    defaultValue="{{time}}"
+    bind:change="onTimeChange"
+    >
+      <view class="h-stack item-content" bind:tap="onCleaning">
+        <view class="title-label">要续住至</view>
+        <view style="flex: 1;"></view>
+        <view class="subtitle-label">{{time}}</view>
+        <image src="/images/ic_right.png" mode="aspectFit" style="width: 48rpx; height: 48rpx;"/>
+      </view>
+    </datetimePicker>
+  </view>
+  <view class="h-stack" style="padding-left: 32rpx; padding-top: 36rpx; padding-bottom: 20rpx;">
+    <view class="title-label">备注留言</view>
+    <view style="flex: 1;"></view>
+  </view>
+  <view class="leave-background">
+    <textarea style="height: 376rpx;" placeholder="请输入备注留言" value="{{remark}}"  bindinput="handleRemarkValue"/>
+  </view>
+
+  <view class="button-bar" bind:tap="submitExtensionRoom" hover-class="button-hover" style="margin-top: 32rpx;">提交续住信息</view>
+</scroll-view>

@@ -1,0 +1,105 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/main/main",
+    "pages/index/index",
+    "pages/logs/logs",
+    "pages/Lock/Lock",
+    "pages/HotelList/HotelList",
+    "pages/subPage/bleGuide/bleGuide",
+    "pages/subPage/passwordSet/passwordSet",
+    "pages/subPage/cardBind/cardBind",
+    "pages/wifiPage/wifiPage",
+    "pages/coupon/coupon",
+    "pages/subPage/popupPage/popupPage",
+    "pages/subPage/couponSub/couponSub",
+    "pages/servicePage/servicePage",
+    "pages/subPage/replacePage/replacePage",
+    "pages/subPage/continuePage/continuePage",
+    "pages/subPage/cleaningPage/cleaningPage",
+    "pages/subPage/invoicePage/invoicePage",
+    "pages/subPage/checkoutPage/checkoutPage",
+    "pages/reviewPage/reviewPage",
+    "pages/minePage/minePage",
+    "pages/morePage/morePage",
+    "pages/deliverPage/deliverPage",
+    "pages/subPage/invoicePage/subPage/typePage/typePage",
+    "pages/subPage/invoicePage/subPage/formatPage/formatPage",
+    "pages/subPage/invoicePage/subPage/titlePage/titlePage",
+    "pages/subPage/invoicePage/subPage/emailPage/emailPage",
+    "pages/subPage/invoicePage/subPage/titlePage/subPage/addPage",
+    "pages/subPage/reviewSub/editPage/editPage",
+    "pages/subPage/reviewSub/teasingPage/teasingPage",
+    "pages/subPage/reviewSub/historyPage/historyPage",
+    "pages/subPage/companionPage/companionPage",
+    "pages/subPage/qaPage/qaPage",
+    "pages/subPage/hotelIndo/hotelInfo",
+    "pages/subPage/workOrder/workOrder",
+    "pages/subPage/PrivacyPage/PrivacyPage",
+    "pages/subPage/publicPage/publicPage",
+    "pages/subPage/dither/dither",
+    "pages/subPage/dithering/dithering",
+    "pages/subPage/addPersonPage/addPersonPage",
+    "pages/DevTest/index",
+    "pages/subPage/extensionRoom/extensionRoom",
+    "pages/subPage/publicPage/details",
+    "pages/deliverItems/index",
+    "pages/entranceGuard/index",
+    "pages/elevator/index",
+    "pages/laundry/index",
+    "pages/fitness/index",
+    "pages/subPage/cleaningPage/cleanList/index",
+    "pages/subPage/cleaningPage/details",
+    "pages/subPage/replacePage/replaceList",
+    "pages/subPage/replacePage/details",
+    "pages/subPage/invoicePage/invoiceList",
+    "pages/subPage/invoicePage/details",
+    "pages/message/index",
+    "pages/devTest1/index"
+  ],
+  "window": {
+    "disableScroll": true,
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "Weixin",
+    "navigationBarBackgroundColor": "#00000000"
+  },
+  "usingComponents": {
+    "nav-bar": "/Component/nav-bar/nav-bar",
+    "nav-bar-2": "/Component/nav-bar-2/nav-bar-2",
+    "button-bar": "/Component/button-bar/button-bar",
+    "button-v": "/Component/button-v/button-v",
+    "status-bar": "/Component/status-bar/status-bar",
+    "cardPopup": "/Component/cardPopup/cardPopup",
+    "toast": "/Component/toast/toast",
+    "customModal": "/Component/customModal/customModal",
+    "sheetModal": "/Component/sheetModal/sheetModal",
+    "datetimePicker": "/Component/datetimePicker/datetimePicker",
+    "qrcodeCanvas": "/Component/qrcodeCanvas/qrcodeCanvas"
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "requiredBackgroundModes": [
+    "audio",
+    "canvas",
+    "location"
+  ],
+  "permission": {
+    "scope.writePhotosAlbum": {
+      "desc": "需要保存图片到相册"
+    },
+    "scope.userLocation": {
+      "desc": "搜索附近蓝牙设备需要您的位置权限"
+    },
+    "scope.bluetooth": {
+      "desc": "使用小程序蓝牙功能连接设备"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "onLocationChange"
+  ],
+  "requiredPrivateInfrastructure": true
+}

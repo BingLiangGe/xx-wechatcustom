@@ -1,0 +1,76 @@
+<!--pages/subPage/publicPage/publicPage.wxml-->
+<nav-bar title="" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<!-- <view class="v-stack swiper-background" style="overflow: auto;" > -->
+  <view class="" >
+  
+  <!-- 顶部 Tab -->
+  <view class="tab">
+      <view
+        class="tab-item"
+        :class="activeTab === 'unused' ? 'active' : ''"
+      bind:tap="activeTab1"
+      >
+        <view >申请中</view>
+        <view class="blue-line" wx:if="{{activeTab=='used'}}" ></view>
+
+      </view>
+      <view
+        class="tab-item"
+        :class="activeTab === 'used' ? 'active' : ''"
+        bind:tap="activeTab2"
+      >
+        
+        <view >已申请</view>
+        <view class="blue-line" wx:if="{{activeTab=='unused'}}" ></view>
+      </view>
+    </view>
+
+</view>
+
+<scroll-view class="scroll-page" scroll-y="true" style="height: {{safeHeight}}px;">
+ <!-- 优惠券列表 -->
+ <view class="list">
+      
+      <view style="padding: 10rpx;" wx:for="{{billRecordList}}" wx:key="id">
+        <view class="item" bind:tap="details" data-id='{{item.id}}'>
+          <view class="ta-item">
+          <view class="left">公司名称</view>
+          <view class="right">{{item.billCompany.name}}</view>
+        </view>
+        <view class="ta-item">
+          <view class="left">类型</view>
+          <view class="right">{{item.type}}</view>
+        </view>
+         <view class="ta-item">
+          <view class="left">接收邮箱</view>
+          <view class="right">{{item.mail}}</view>
+        </view>
+        <view class="ta-item">
+          <view class="left">格式</view>
+          <view class="right">{{item.format}}</view>
+        </view>
+        <view class="ta-item">
+          <view class="left">备注</view>
+          <view class="right">{{item.remark}}</view>
+        </view>
+      </view>
+      </view>
+
+
+
+
+
+
+   
+
+    </view>
+
+  </scroll-view>
+
+
+    <view style="height: 200rpx;"></view>
+    <view class="btn">
+      <view class="button-bar" bind:tap="addInvoice"  >点击开发票</view>
+    </view>
+   

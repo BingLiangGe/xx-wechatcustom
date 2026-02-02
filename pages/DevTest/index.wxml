@@ -1,0 +1,206 @@
+<!--pages/Lock/Lock.wxml-->
+<nav-bar title="" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+<!-- <view style="width: 100%; height: 140rpx; background-color: rebeccapurple;"></view> -->
+
+<swiper style="width: {{screenWidth}}px; height: {{safeHeight}}px;" current="{{currentPage}}" previous-margin="0rpx"
+  next-margin="0rpx" indicator-dots="{{keyType != 0 ? true : false}}" indicator-active-color="#3F74F8">
+  <swiper-item>
+    <scroll-view class="swiper-background" scroll-y="true" style="height: {{safeHeight}}px; width: 100%;">
+      <view class="v-stack swiper-background">
+        <view class="lock-room-title">{{order.roomCO.nickNum}}</view>
+        <view class="lock-sub-title">蓝牙开锁</view>
+
+        <view wx:if="{{connectState === 0}}" class="z-stack lock-open" hover-class="lock-hover">
+          <image class="lock-open-img" src="/images/ic_lock_linking.png" mode="aspectFit" />
+          <view class="lock-open-title">蓝牙连接...</view>
+        </view>
+        <view wx:elif="{{connectState === 1}}" class="z-stack lock-open" hover-class="lock-hover"
+          bind:tap="onTapReLinkLock">
+          <image class="lock-open-img" src="/images/ic_lock_link_failure.png" mode="aspectFit" />
+          <view class="lock-open-title">连接失败</view>
+        </view>
+        <view wx:elif="{{connectState === 2}}" class="z-stack lock-open" hover-class="lock-hover"
+          bind:tap="onTapOpenLock">
+          <image class="lock-open-img" src="/images/ic_lock_off.png" mode="aspectFit" />
+          <view class="lock-open-title">点击开锁</view>
+        </view>
+        <view wx:elif="{{connectState === 3}}" class="z-stack lock-open" hover-class="lock-hover">
+          <image class="lock-open-img" src="/images/ic_lock_on.png" mode="aspectFit" />
+          <view class="lock-open-title">已打开</view>
+        </view>
+        <!-- <view class="lock-open" hover-class="lock-hover" style="background-image: url(/images/ic_lock_linking.png);">
+          <view class="lock-open-title">蓝牙连接...</view>
+        </view> -->
+
+        <view class="h-stack" style="padding-top: 0rpx;">
+          <view style="flex: 1;"></view>
+          <status-bar wx:if="{{connectState === 0}}" title="连接中" imgSrc='/images/ic_ble_online.png'></status-bar>
+          <status-bar wx:elif="{{connectState === 1}}" title="未连接" imgSrc='/images/ic_ble_offline.png'></status-bar>
+          <status-bar wx:else title="蓝牙" imgSrc='/images/ic_ble_online.png'></status-bar>
+          <status-bar title="{{powerInfo.value}}%" imgSrc='{{powerInfo.icon}}'></status-bar>
+          <status-bar wx:if="{{connectState === 3}}" title="已开锁" imgSrc='/images/ic_unlock.png'></status-bar>
+          <status-bar wx:else title="未开锁" imgSrc='/images/ic_lock.png'></status-bar>
+          <view style="flex: 1;"></view>
+
+          <status-bar bind:tap="scanCode"  title="点击扫码" imgSrc='/images/scan.png'></status-bar>
+
+        </view>
+
+
+        <view class="h-stack"
+          style=" padding-left: 16rpx; padding-right: 16rpx; margin-top: 60rpx; width: {{screenWidth - 16}}px;">
+          <view class="button-bar" style="width: 50%;" bind:tap="a0Fun">A0</view>
+
+          <!-- <picker mode="selector" range="{{a1options}}" bindchange="bindPickerChange">
+            <view class="button-bar" style="width: 30%;" >A1</view>
+          </picker> -->
+
+          <view class="button-bar" style="width: 30%;" bind:tap="a1Fun">A1</view>
+          <view class="button-bar" style="width: 50%;" bind:tap="a2Fun">A2</view>
+          <view class="button-bar" style="width: 50%;" bind:tap="a3Fun">A3</view>
+         
+          
+        </view>
+        
+
+        <view class="h-stack"
+          style=" padding-left: 16rpx; padding-right: 16rpx; margin-top: 60rpx; width: {{screenWidth - 16}}px;">
+          <view class="button-bar" style="width: 7%;" bind:tap="a4Fun">A4</view>
+
+         
+        </view>
+
+
+        <view>
+
+          <view style="height: 40rpx;"></view>
+          <view >
+            <view class="basic-input-container">
+              设备MAC:
+              <input class="dark-input" placeholder="设备MAC"  type="text"
+              bindinput="handleTestMac" value="{{macValue}}" placeholder-class="placeholder-style" />
+            </view>
+          </view>
+
+          <view>
+            <view class="basic-input-container">
+              店标识:
+              <input class="dark-input"  placeholder="店标识"  type="text"   bindinput="handleTestStoreId" value="{{storeValue}}" placeholder-class="placeholder-style" />
+
+            </view>
+          </view>
+
+          <view wx:if="{{cmdFlage==1 || cmdFlage==4}}">
+            <view class="basic-input-container">
+              楼栋:
+              <input class="dark-input" placeholder="楼栋(2位)"  type="text"
+              bindinput="handleTestFloorValue" value="{{floorValue}}" placeholder-class="placeholder-style" />
+            </view>
+          </view>
+
+          <view wx:if="{{cmdFlage==2 }}">
+            <view class="basic-input-container">
+              模式(2位):
+              <input class="dark-input" placeholder="模式(2位)"  type="text"
+              bindinput="handleFunctionModeValue" value="{{function_mode}}" placeholder-class="placeholder-style" />
+            </view>
+            <view class="basic-input-container">
+              内容(12位):
+              <input class="dark-input" placeholder="内容(12位)"  type="text"
+              bindinput="handleContentValue" value="{{content}}" placeholder-class="placeholder-style" />
+            </view>
+          </view>
+
+          <view wx:if="{{cmdFlage==4}}">
+            <view class="basic-input-container">
+              楼层:
+              <input class="dark-input" placeholder="楼层（2位）"  type="text"
+              bindinput="handleTestFloor1Value" value="{{floor1Value}}" placeholder-class="placeholder-style" />
+            </view>
+          </view>
+
+          <view wx:if="{{cmdFlage==4}}">
+            <view class="basic-input-container">
+              基准ID（8位）:
+              <input class="dark-input" placeholder="基准ID（8位）"  type="text"
+              bindinput="handleTestJiIdValueValue" value="{{jiIdValue}}" placeholder-class="placeholder-style" />
+            </view>
+          </view>
+
+
+
+        </view>
+        
+      </view>
+
+      <view style="height: 30rpx;"></view>
+
+      <view style="align-items: center;display: flex;justify-content: center; " wx:if="{{cmdFlage==0}}">
+        <view class="button-bar" style="width: 50%;" bind:tap="a0Fun">发送指令</view>
+      </view>
+
+      <view style="align-items: center;display: flex;justify-content: center; " wx:if="{{cmdFlage==1}}">
+          <picker mode="selector" range="{{a1options}}" bindchange="bindPickerChange">
+            <view class="button-bar" style="width: 50%;" bind:tap="a1Fun">发送指令</view>
+          </picker>
+      </view>
+
+      <view style="align-items: center;display: flex;justify-content: center; " wx:if="{{cmdFlage==2}}">
+        <view class="button-bar" style="width: 50%;" bind:tap="a2Fun">发送指令</view>
+      </view>
+
+      <view style="align-items: center;display: flex;justify-content: center; " wx:if="{{cmdFlage==4}}">
+          <picker mode="selector" range="{{a4options}}" bindchange="bindPickerA4Change">
+            <view class="button-bar" style="width: 50%;" bind:tap="a4Fun">发送指令A4</view>
+          </picker>
+      </view>
+      
+
+
+      <view style="height: 200rpx;"></view>
+    </scroll-view>
+
+
+  </swiper-item>
+
+
+
+  <swiper-item wx:if="{{keyType != 0}}">
+    <scroll-view class="swiper-background" scroll-y="true" style="height: {{safeHeight}}px; width: 100%;">
+      <view class="v-stack swiper-background">
+        <view class="lock-room-title">{{order.roomCO.nickNum}}</view>
+        <view class="lock-sub-title">时效密码开锁</view>
+        <view class="lock-sub-title">分钟内有效</view>
+        <view class="password-background">
+          <view class="password-background-border">
+            <block wx:if="{{keyType === 1}}">
+              <view class="password-title">{{passwordInfo.password}}</view>
+            </block>
+            <block wx:else>
+              <view class="qrcode-background">
+                <qrcodeCanvas width='275' content="{{qrcodeContent}}"></qrcodeCanvas>
+              </view>
+
+            </block>
+          </view>
+        </view>
+        <block wx:if="{{keyType === 1}}">
+          <view class="h-stack"
+            style="padding-left: 16rpx; padding-right: 16rpx; margin-top: 80px; width: {{screenWidth - 16}}px;">
+            <view class="button-bar" style="width: 50%;" bind:tap="copyPassword">复制密码</view>
+            <view class="button-bar" style="width: 50%;" bind:tap="getOrderPassword">重新获取</view>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="qrcode-tips" style="margin-top: 60rpx;">请对准扫码区</view>
+          <!-- <view style="flex: 1;"></view> -->
+          <view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;  width: {{screenWidth - 16}}px;">
+            <view class="button-bar" style="width: 100%; margin-top: 80rpx;" bind:tap="getOrderPassword">刷新</view>
+          </view>
+
+        </block>
+
+      </view>
+    </scroll-view>
+  </swiper-item>
+</swiper>

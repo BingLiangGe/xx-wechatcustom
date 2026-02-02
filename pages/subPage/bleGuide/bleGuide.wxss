@@ -1,0 +1,33 @@
+/* pages/subPage/bleGuide/bleGuide.wxss */
+
+.guide-background {
+  background-color: white;
+  align-items: center;
+  
+  border-radius: 40rpx;
+  /* padding-left: 30rpx; */
+  /* padding-top: 30rpx;
+  padding-bottom: 30rpx; */
+  /* padding-right: 30rpx; */
+  /* border: 2rpx solid rgba(217, 223, 236, 0.6); */
+  height: 456rpx;
+  margin-left: 32rpx;
+  margin-right: 32rpx;
+  /* margin-top: 32rpx; */
+  margin-bottom: 32rpx;
+}
+
+.guide-title {
+  font-size: 30rpx;
+  color: #303336;
+  padding-top: 8rpx;
+  font-weight: 500;
+
+}
+
+.guide-subtitle {
+  font-size: 28rpx;
+  color: #9e9e9e;
+  padding-top: 8rpx;
+  font-weight: 500;
+}

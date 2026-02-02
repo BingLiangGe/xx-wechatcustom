@@ -1,0 +1,19 @@
+<!--pages/subPage/qaPage/qaPage.wxml-->
+<nav-bar title="常见问题" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<scroll-view class="scrollarea" scroll-y="true"  style="height: {{safeHeight}}px; width: {{screenWidth}}px;" >
+  <view class="v-stack content-background">
+    <block wx:for="{{helpList}}" wx:key="index">
+      <view class="content-item" id="item{{index}}" >
+        <view class="content-name">{{item.title}}</view>
+        <view style="border-bottom: 2rpx solid  #BAC6E1; margin-bottom: 32rpx;"></view>
+        <text class="content-value">{{item.content}}</text>
+
+        <!-- <rich-text nodes="{{item.content}}"></rich-text> -->
+        <!-- <view class="content-value">{{item.content}}</view> -->
+      </view>
+    </block>
+    <view class="safe-bottom"></view>
+  </view>
+
+  </scroll-view>

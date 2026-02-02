@@ -1,0 +1,17 @@
+/* pages/subPage/dithering/dithering.wxss */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+}
+
+canvas {
+  margin-bottom: 20rpx;
+  background-color: #f8f8f8; /* 增加背景色以便查看 */
+}
+
+button {
+  margin-top: 20rpx;
+}

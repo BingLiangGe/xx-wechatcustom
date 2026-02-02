@@ -1,0 +1,110 @@
+<!--pages/subPage/coupon/coupon.wxml-->
+<nav-bar title="权益券" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<!-- <view class="h-stack" style="width: {{screenWidth}}px;">
+  <view style="flex: 1;"></view>
+  <block wx:for="{{bars}}" wx:key="index" wx:for-item="bar">
+    <view class="{{selectedIndex === bar.index ? 'selected-bar-select' : 'selected-bar'}} v-stack" style="width: 35%;" bind:tap="selectedBar" data-bar="{{bar}}">
+      <view>{{bar.title}}</view>
+      <view class="{{selectedIndex === bar.index ? 'line-view-select' : 'line-view'}}"></view>
+    </view>
+  </block>
+  <view style="flex: 1;"></view>
+</view> -->
+
+<view class="h-stack" style="width: {{screenWidth}}px;">
+  <view style="flex: 1;"></view>
+  <block >
+
+    <view class="{{selectedIndex === 'true' ? 'selected-bar-select' : 'selected-bar'}} v-stack" style="width: 35%;" bind:tap="selectedBar" data-bar="true">
+      <view>未使用</view>
+      <view class="{{selectedIndex === 'true' ? 'line-view-select' : 'line-view'}}"></view>
+    </view>
+
+
+    <view class="{{selectedIndex === 'false' ? 'selected-bar-select' : 'selected-bar'}} v-stack" style="width: 35%;" bind:tap="selectedBar" data-bar="false">
+      <view>已使用</view>
+      <view class="{{selectedIndex === 'false' ? 'line-view-select' : 'line-view'}}"></view>
+    </view>
+
+  </block>
+  <view style="flex: 1;"></view>
+</view>
+
+
+<!-- 
+<block wx:if="{{couponList.length > 0}}">
+  <scroll-view class="scroll-page" scroll-y="true" style="height: {{safeHeight - 40}}px;">
+  <view style="height: 20rpx;"></view>
+  <block wx:for="{{selectedBar.items}}" wx:key="index" wx:for-item="coupon">
+    <view style="width: {{screenWidth - 32}}px; height: 200rpx;" bind:tap="onTapCoupon" data-coupon="{{coupon}}">
+      <view class="coupon-content">
+        <image class="coupon-background-img" style="width: 100%; height: 200rpx;" src="{{coupon.expired === 1 ? '/images/ic_interests_expired.png' : '/images/ic_interests_effective.png'}}" mode="scaleToFill"/>
+        <view style="margin-left: 32rpx; width: {{screenWidth - 32}}px; height: 200rpx; position: absolute;">
+          <view class="h-stack">
+            <view class="v-stack" style="width: 45%; height: 200rpx; display: flex; align-items: center; justify-content: center;">
+              <image class="logo-img" src="/images/image.png"  mode="aspectFit"/>
+              <view class="hotel-name">{{coupon.name}}</view>
+            </view>
+            <view class="v-stack" style="width: 55%; padding-left: 20rpx;">
+              <view class="{{coupon.expired === 1 ? 'coupon-name-normal' : 'coupon-name-hight'}}">{{coupon.couponName}}</view>
+              <view class="coupon-expired-title">有效时间:</view>
+              <view class="coupon-expired-date">2025-05-01至2025-10-01</view>
+            </view>
+          </view>
+        </view>
+        
+      </view>
+    </view>
+  </block>
+</scroll-view>
+</block>
+
+<block wx:else>
+  <view class="v-stack" style="height: {{safeHeight - 40}}px; align-items: center; justify-content: center;">
+    <image style="width: 254rpx; height: 254rpx;" src="/images/ic_nodata_interests.png" mode="aspectFit"/>
+    <view style="font-size: 28rpx; font-weight: 500; color: #9E9E9E; padding-top: 8rpx;">暂无优惠券哦</view>
+    <view style="height: 300rpx;"></view>
+  </view>
+</block> -->
+
+
+
+<block wx:if="{{couponList.length > 0}}">
+  <scroll-view class="scroll-page" scroll-y="true" style="height: {{safeHeight - 40}}px;">
+  <view style="height: 20rpx;"></view>
+  <block wx:for="{{couponList}}" wx:key="index" wx:for-item="coupon">
+    <view style="width: {{screenWidth - 32}}px; height: 200rpx;" bind:tap="onTapCoupon" data-coupon="{{coupon}}">
+      <view class="coupon-content">
+        <image class="coupon-background-img" style="width: 100%; height: 200rpx;" src="{{coupon.expired === 1 ? '/images/ic_interests_expired.png' : '/images/ic_interests_effective.png'}}" mode="scaleToFill"/>
+        <view style="margin-left: 32rpx; width: {{screenWidth - 32}}px; height: 200rpx; position: absolute;">
+          <view class="h-stack">
+            <view class="v-stack" style="width: 45%; height: 200rpx; display: flex; align-items: center; justify-content: center;">
+              <image class="logo-img" src="/images/image.jpg"  mode="aspectFit"/>
+              <view class="hotel-name">{{coupon.name}}</view>
+            </view>
+            <view class="v-stack" style="width: 55%; padding-left: 20rpx;">
+              <view class="{{coupon.expired === 1 ? 'coupon-name-normal' : 'coupon-name-hight'}}">{{coupon.couponName}}</view>
+              <view class="coupon-expired-title">有效时间:</view>
+              <view class="coupon-expired-date">{{coupon.beginTime}}</view>
+              <view class="coupon-expired-date">至</view>
+              <view class="coupon-expired-date">{{coupon.endTime}}</view>
+            </view>
+          </view>
+        </view>
+        
+      </view>
+    </view>
+  </block>
+</scroll-view>
+</block>
+
+<block wx:else>
+  <view class="v-stack" style="height: {{safeHeight - 40}}px; align-items: center; justify-content: center;">
+    <image style="width: 254rpx; height: 254rpx;" src="/images/ic_nodata_interests.png" mode="aspectFit"/>
+    <view style="font-size: 28rpx; font-weight: 500; color: #9E9E9E; padding-top: 8rpx;">暂无优惠券哦</view>
+    
+
+    <view style="height: 300rpx;"></view>
+  </view>
+</block>

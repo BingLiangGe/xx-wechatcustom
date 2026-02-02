@@ -1,0 +1,23 @@
+/* pages/subPage/couponSub/couponSub.wxss */
+
+.coupon-background-view {
+  border-radius: 40rpx;
+  margin-left: 32rpx;
+  margin-right: 32rpx;
+  
+  height: 648rpx;
+  background-color: #FFFFFF;
+}
+
+.coupon-header {
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+  padding-top: 50rpx;
+  padding-bottom: 46rpx;
+}
+
+.coupon-expired-date {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #9E9E9E;
+}

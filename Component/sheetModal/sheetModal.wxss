@@ -1,0 +1,62 @@
+/* Component/sheetModal/sheetModal.wxss */
+
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+}
+
+.modal-content {
+  position: fixed;
+  bottom:0px;
+  /* transform: translate(-50%, -50%); */
+  background: white;
+  /* border-radius: 40rpx; */
+  /* padding: 30rpx; */
+  /* width: 3710rpx; */
+  height: 852rpx;
+}
+
+.action-buttons {
+  display: flex;
+  /*row 横向  column 列表  */
+  flex-direction: row;
+  align-items: center;
+}
+
+.button-bar {
+  /* width: 50%; */
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #4D4F55;
+  background-color: white;
+  padding-top: 32rpx;
+  padding-bottom: 16rpx;
+  align-items: center;
+  text-align: center;
+  /* border: 2rpx solid #D7E2FF; */
+  margin-left: 32rpx;
+  margin-right: 32rpx;
+}
+
+slot {
+  border: 1rpx solid red !important;
+  display: block !important;
+}
+
+.v-stack{
+  /* height: 100rpx; */
+  display: flex;
+  /*row 横向  column 列表  */
+  flex-direction: column;
+  align-items: initial;
+}
+
+.button-hover {
+  color: #9ea3ac1c;
+  transform: scale(0.98);
+}

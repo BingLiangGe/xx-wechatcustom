@@ -1,0 +1,18 @@
+<!--Component/cardPopup/cardPopup.wxml-->
+<view wx:if="{{show}}" class="mask" catchtap="hidePopup">
+  <view class="popup-content" catchtap="preventTap">
+  <view style="text-align: center;">
+    <image class="popup-icon" src="{{values.icon}}" mode="aspectFit"/>
+    <view class="popup-title">{{values.title}}</view>
+    <view class="popup-subtitle" wx:if="{{values.showSubtitle}}" >{{values.subtitle}}</view>
+    <image class="popup-status-img" wx:else src="{{values.statusIcon}}" mode="aspectFit"/>
+
+    <view class="button-bar" style="width: 528rpx; position: absolute; bottom: 32rpx;" bindtap="hidePopup">关闭</view>
+    <!-- <view class="h-stack" style="width: 280px; margin-top: 40rpx;" >
+      
+    </view> -->
+  </view>
+    <!-- <slot name="content"></slot>
+    <view class="close-btn" bindtap="hidePopup">×</view> -->
+  </view>
+</view>

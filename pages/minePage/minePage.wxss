@@ -1,0 +1,151 @@
+/* pages/minePage/minePage.wxss */
+
+.items-bacgournd {
+  /* padding-left: 20rpx;
+  padding-right: 20rpx; */
+  background-color: rgb(255, 255, 255);
+  border-radius: 40rpx;
+  margin-left: 30rpx;
+  margin-right: 30rpx;
+  margin-top: 20rpx;
+  
+}
+
+.item-content {
+  padding-top: 30rpx;
+  padding-bottom: 30rpx;
+  padding-left: 40rpx;
+  padding-right: 32rpx;
+}
+
+.title-label {
+  color: #303336;
+  font-size: 30rpx;
+  font-weight: 500;
+} 
+
+.subtitle-label {
+  color: #9E9E9E;
+  font-size: 28rpx;
+  font-weight: 400;
+} 
+
+
+.item-hover {
+  background-color: #9ea3ac07;
+  transform: scale(0.98);
+  border-radius: 40rpx;
+
+}
+
+.avatar-wrapper {
+  padding: 0;
+  width: 86rpx !important;
+  border-radius: 43rpx;
+  /* margin-top: 80rpx; */
+  margin-bottom: 32rpx;
+  text-align: left;
+}
+
+.avatar {
+  display: block;
+  width: 86rpx;
+  height: 86rpx;
+}
+
+.logout-title-label {
+  color: #4D4F55;
+  font-size: 30rpx;
+  font-weight: 500;
+} 
+
+
+/* 用户头部 */
+.user-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background-color: #f5a623;
+  margin-right: 20rpx;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.username {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.tag {
+  margin-top: 8rpx;
+  width: fit-content;
+  padding: 6rpx 18rpx;
+  background-color: #1aa36f;
+  color: #fff;
+  font-size: 24rpx;
+  border-radius: 20rpx;
+}
+
+/* 手机号卡片 */
+.phone-card {
+  margin-top: 20rpx;
+  padding: 40rpx 30rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(to right, #ffd54f, #f4b400);
+  box-shadow: 0 16rpx 30rpx rgba(244, 180, 0, 0.35);
+}
+
+.phone-label {
+  font-size: 26rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.phone-number {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #333;
+  letter-spacing: 4rpx;
+}
+
+
+
+/* 每一行 */
+.title-btn {
+  height: 82rpx;
+  width: 300rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  /* background-color:turquoise; */
+  color: #000;
+  background-color: #fff;
+  padding: 0;
+  font-weight: 500;
+  font-size: 30rpx;
+  
+  
+}
+
+
+.title-btn::after{
+  border: 0;
+}
+
+
+
+button {
+  background-color: #0057a3; /* 自定义背景色 */
+  color: #ffffff;           /* 自定义文字色 */
+}

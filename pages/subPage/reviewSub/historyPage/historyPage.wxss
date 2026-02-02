@@ -1,0 +1,85 @@
+/* pages/subPage/reviewSub/historyPage/historyPage.wxss */
+
+
+.comment-card {
+  /* background: #fff; */
+  padding: 30rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 头部 */
+.header {
+  display: flex;
+  align-items: flex-start;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.username {
+  font-weight: bold;
+  font-size: 30rpx;
+}
+
+/* 星级 + 标签 */
+.rate-row {
+  display: flex;
+  align-items: center;
+  margin-top: 6rpx;
+}
+
+.stars {
+  color: #ff8a00;
+  font-size: 28rpx;
+  margin-right: 10rpx;
+}
+
+.star {
+  margin-right: 4rpx;
+}
+
+.tag {
+  color: #ff4d00;
+  margin-right: 10rpx;
+}
+
+.tag-gray {
+  color: #999;
+}
+
+.sep {
+  margin: 0 8rpx;
+  color: #ccc;
+}
+
+.date {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 内容 */
+.content {
+  margin-top: 20rpx;
+}
+
+.line {
+  margin-bottom: 12rpx;
+}
+
+.label {
+  font-weight: bold;
+}
+
+.text {
+  color: #333;
+}
+

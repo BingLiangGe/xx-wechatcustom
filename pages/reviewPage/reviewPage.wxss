@@ -1,0 +1,102 @@
+/* pages/subPage/reviewPage/reviewPage.wxss */
+
+.review-background {
+  background-color: white;
+  border-radius: 40rpx;
+  padding-left: 30rpx;
+  padding-top: 30rpx;
+  padding-bottom: 30rpx;
+  padding-right: 30rpx;
+  border: 2rpx solid rgba(217, 223, 236, 0.6);
+  height: 270rpx;
+  margin-left: 32rpx;
+  margin-right: 32rpx;
+  margin-bottom: 30rpx;
+}
+
+
+.hotel-name {
+  font-size: 34rpx;
+  color: #303336;
+}
+
+.hotel-date {
+  font-size: 28rpx;
+  color: #9E9E9E;
+}
+
+.hotel-room-num {
+  font-size: 40rpx;
+  color: #303336;
+  font-weight: 600;
+}
+
+.review-image {
+  width: 128rpx;
+  height: 128rpx;
+  border: 2rpx solid rgba(217, 223, 236, 0.6);
+  border-radius: 20rpx;
+}
+
+.review-info {
+  text-align: right;
+}
+
+.review-name {
+  font-size: 34rpx;
+  color: #303336;
+}
+
+.review-date {
+  font-size: 28rpx;
+  color: #9E9E9E;
+}
+
+.review-room-num {
+  font-size: 40rpx;
+  color: #303336;
+}
+
+.review-button {
+  padding-top: 20rpx;
+  padding-bottom: 20rpx;
+  color: white;
+  background-color: #3F74F8;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: bold;
+  border-radius: 50rpx;
+}
+
+.review-button-hover {
+  background-color: #214DBA;
+  transform: scale(0.98);
+}
+
+
+
+.button-item {
+  font-size: 34rpx;
+  background-color: white;
+ 
+  padding-left: 50rpx;
+  padding-right: 50rpx;
+  height: 100rpx;
+  border-radius: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #D7E2FF;
+  margin-left: 16rpx;
+  margin-right: 16rpx;
+}
+
+.bottom-title {
+  font-size: 34rpx;
+  color: #4D4F55;
+}
+
+.button-hover {
+  background-color: #9ea3ac1c;
+  transform: scale(0.98);
+}

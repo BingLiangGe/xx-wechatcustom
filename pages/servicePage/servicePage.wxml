@@ -1,0 +1,32 @@
+<!--pages/subPage/servicePage/servicePage.wxml-->
+<nav-bar title="" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<view class="h-stack" style="margin-top: 50rpx;">
+  <view style="flex: 1;"></view>
+  <view class="service-max-title">服务列表</view>
+  <view style="flex: 1;"></view>
+</view>
+
+<view style="height: 80rpx;"></view>
+<view class="service-background">
+  <block wx:for="{{services}}" wx:key="index" wx:for-item="service">
+    <view class="service-content h-stack" hover-class="service-hover" style="width: {{(screenWidth - 50) / 2}}px;" bind:tap="onTapService" data-service="{{service}}">
+      <image class="service-icon" src="{{service.icon}}" mode="aspectFit"/>
+      <view class="service-title" >{{service.name}}</view>
+      <view style="flex: 1;"></view>
+      <image class="service-right" src="/images/ic_right.png" mode="aspectFit"/>
+    </view>
+  </block>
+</view>
+
+
+<customModal 
+  show="{{showModal}}"
+  bind:confirm="onConfirm"
+  bind:cancel="onCancel">
+  <view slot="views" class="v-stack" style="padding-top: 32rpx; padding-right: 32rpx; padding-left: 32rpx;">
+    <text class="modal-title">提示</text>
+    <view style="height: 20rpx;"></view>
+    <text class="modal-subtitle">确认离店将无法使用该门店住中服务，是否离开</text>
+  </view>
+</customModal>

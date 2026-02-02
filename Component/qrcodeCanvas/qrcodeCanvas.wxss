@@ -1,0 +1,8 @@
+/* Component/qrcodeCanvas/qrcodeCanvas.wxss */
+
+.item-content-title-image {
+  width: 150px; 
+  height: 150px;
+  /* background-color: red; */
+  border-radius: 40rpx;
+}

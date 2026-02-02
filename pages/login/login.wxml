@@ -1,0 +1,26 @@
+<!--pages/login/login.wxml-->
+<nav-bar title="登录" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+<view class="v-stack" style="height: {{safeHeight}}px; align-items: center; justify-content: center;">
+  <image style="width: 254rpx; height: 254rpx;" src="/images/ic_nologin_icon.png" mode="aspectFit"/>
+  <text style="font-size: 28rpx; font-weight: 500; color: #9E9E9E; padding-top: 8rpx; text-align: center;">{{loginTitle}}</text>
+  <view style="height: 150px;"></view>
+</view>
+
+<view class="bottom-bar" style="height: 140rpx; padding-top: 20rpx; padding-bottom: 30rpx;" >
+    
+    <view class="h-stack" >
+      <view style="flex: 1;"></view>
+      <button wx:if="{{isAgree === true}}" class="mini-btn" type="primary"  open-type="getPhoneNumber" bindgetphonenumber="getPhoneNumber">手机号授权登录</button>
+      <button wx:else class="mini-btn" type="primary" bind:tap="agreePrivacy">手机号授权登录</button>
+      <view style="flex: 1;"></view>
+    </view>
+    <view class="h-stack" style="padding-top: 30rpx;">
+    <view style="flex: 1;"></view>
+    <view class="privacy-title h-stack" bind:tap="agreePrivacy">
+      <image style="width: 30rpx; height: 30rpx; padding-right: 4rpx;" src="{{isAgree ? '/images/ic_check_box.png' : '/images/ic_unchecked.png'}}" mode="aspectFit"/>
+      已阅读并同意
+    </view>
+    <text class="privacy-title" style="color: rgb(89, 86, 236);" bind:tap="lookPrivacy">《隐私政策》</text>
+    <view style="flex: 1;"></view>
+  </view>
+  </view>

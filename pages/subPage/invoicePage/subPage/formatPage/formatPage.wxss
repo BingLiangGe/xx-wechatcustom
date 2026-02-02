@@ -1,0 +1,29 @@
+/* pages/subPage/invoicePage/subPage/formatPage/formatPage.wxss */
+
+.items-bacgournd {
+  
+  background-color: rgb(255, 255, 255);
+  border-radius: 40rpx;
+  margin-left: 30rpx;
+  margin-right: 30rpx;
+  margin-top: 30rpx;
+}
+
+.item-content {
+  /* padding-top: 16rpx;
+  padding-bottom: 16rpx; */
+  height: 108rpx;
+  padding-left: 20rpx;
+  padding-right: 20rpx;
+}
+
+.item-title {
+  font-size: 30rpx;
+  color: #4D4F55;
+  font-weight: 500;
+}
+
+.item-right-img {
+  width: 56rpx;
+  height: 56rpx;
+}

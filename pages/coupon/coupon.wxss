@@ -1,0 +1,76 @@
+/* pages/subPage/coupon/coupon.wxss */
+
+.selected-bar-select {
+  font-size: 40rpx;
+  text-align: center;
+  align-items: center;
+  color: #303336;
+}
+
+.line-view-select {
+  border-bottom: 6rpx solid  #1757ec;
+  width: 48rpx;
+}
+
+.selected-bar {
+  font-size: 40rpx;
+  text-align: center;
+  align-items: center;
+  color: #9E9E9E;
+}
+
+.line-view {
+  border-bottom: 6rpx solid  #eff2f800;
+  width: 48rpx;
+}
+
+.coupon-content {
+  /* z-index: 999; */
+  margin-bottom: 32rpx;
+  position: relative;
+  /* text-align: center; */
+  background-color: cornflowerblue;
+}
+
+.coupon-background-img {
+  margin-left: 32rpx;
+  margin-right: 32rpx;
+  position: absolute;
+  /* background-color: rgb(19, 211, 137); */
+}
+
+.logo-img {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 20rpx;
+  margin-bottom: 10rpx;
+}
+
+.hotel-name {
+  font-size: 30rpx;
+  color: #303336;
+}
+
+.coupon-name-hight {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #303336;
+}
+
+.coupon-name-normal {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #9E9E9E;
+}
+
+.coupon-expired-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #9E9E9E;
+}
+
+.coupon-expired-date {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #9E9E9E;
+}

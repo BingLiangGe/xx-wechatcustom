@@ -1,0 +1,35 @@
+/* Component/status-bar/status-bar.wxss */
+
+/*纵向布局  */
+.v-stack{
+  /* height: 100rpx; */
+  display: flex;
+  /*row 横向  column 列表  */
+  flex-direction: column;
+  align-items: initial;
+}
+.button-content {
+  /* width: 40%; */
+  /* height: 60px; */
+  align-items: center;
+  border-radius: 40rpx;
+  margin-left: 16rpx;
+  margin-right: 16rpx;
+  
+}
+
+.button-hover {
+  background-color: #9ea3ac1c;
+  transform: scale(0.98);
+}
+.button-icon {
+  width: 56rpx;
+  height: 56rpx;
+}
+
+.button-title {
+  padding-top: 14rpx;
+  font-size: 30rpx;
+  font-weight: 400;
+  color: #303336;
+}

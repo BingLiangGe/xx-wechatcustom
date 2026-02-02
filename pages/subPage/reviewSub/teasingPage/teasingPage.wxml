@@ -1,0 +1,2 @@
+<!--pages/subPage/reviewSub/teasingPage/teasingPage.wxml-->
+<nav-bar title="我要吐槽" show-back="{{true}}" bind:back="onNavBack"></nav-bar>

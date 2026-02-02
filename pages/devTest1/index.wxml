@@ -1,0 +1,26 @@
+<!--pages/SubPages/nfcPage/nfcPage.wxml-->
+<nav-bar title="返回" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<block wx:if="{{selectedItem !== null}}">
+  <view class="header-view">
+    <view class="header-title-label">制卡类型：{{selectedItem.subtitle}}</view>
+    <view class="header-subtitle-label">请将房卡贴近NFC感应区，贴近后直到提示成功即可</view>
+    <view class="dislink-button" bind:tap="closeWriteCard">退出制卡</view>
+  </view>
+</block>
+<block wx:else>
+  <view class="header-view">
+    <view class="header-subtitle-label">操作指引：</view>
+    <view class="header-subtitle-label">1、确认手机是否支持NFC,再打开手机NFC</view>
+    <view class="header-subtitle-label">2、请将手机触碰付款设置为微信</view>
+    <view class="header-subtitle-label">3、苹果15以下手机不支持该功能</view>
+  </view>
+</block>
+
+<block wx:for="{{items}}" wx:key="index" wx:for-item="item">
+  <view class="v-stack row-content" bind:tap="didTapRow" data-item="{{item}}">
+  <view class="title-label">{{item.name}}</view>
+  <view class="subtitle-label">{{item.subtitle}}</view>
+</view>
+<view class="line-view"></view>
+</block>

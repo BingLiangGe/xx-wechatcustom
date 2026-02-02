@@ -1,0 +1,175 @@
+<!--pages/main/main.wxml-->
+
+  <view style="height: 60rpx;"></view>
+
+  <view class="top-bar" bind:tap="onMessage">
+    <view class="notice-icon">
+      <image src="/images/msg.png" style="width: 50rpx;height: 50rpx;" />
+    </view>
+    <view class="badge" wx:if="{{messageCount != 0}}">{{messageCount}}</view>
+  </view>
+
+  <scroll-view class="scrollarea" scroll-y="true"  style="height: {{safeHeight}}px;">
+  <!-- 顶部背景图区域 - 占屏幕1/3 -->
+  <!-- <view class="background-container">
+    <image class="hotel-background" src="/images/hotel-background.jpg" mode="aspectFill"></image>
+    <view class="background-overlay"></view>
+  </view> -->
+
+
+ 
+
+
+  <view class="banner-wrapper">
+  <swiper
+    class="banner-swiper"
+    autoplay
+    interval="4000"
+    duration="600"
+    circular
+    indicator-dots="false"
+  >
+
+    <swiper-item wx:for="{{advertiseList}}" wx:key="id">
+      <view class="banner-item">
+        <image
+          class="banner-img"
+          src="{{item.imageUrl}}"
+          mode="aspectFill"
+        />
+      </view>
+    </swiper-item>
+
+    
+
+  </swiper>
+</view>
+
+
+
+<!-- <swiper-item wx:for="{{extensionRoomList}}" wx:key="id">
+      <view class="banner-item">
+        <image
+          class="banner-img"
+          src="/images/hotel-background.jpg"
+          mode="aspectFill"
+        />
+      </view>
+    </swiper-item>
+
+    <swiper-item>
+      <view class="banner-item">
+        <image
+          class="banner-img"
+          src="/images/hotel-background.jpg"
+          mode="aspectFill"
+        />
+      </view>
+    </swiper-item> -->
+
+
+
+  <block wx:if="{{orderList.length > 0}}">
+      <!-- 酒店列表-卡片模块 -->
+    <swiper style="width: {{screenWidth}}px; height: 386rpx;" current="{{selectedHotelIndex}}" previous-margin="40rpx" next-margin="40rpx" indicator-dots="true" indicator-active-color="#3F74F8" bindchange="hotelChanage" data-hotel="{{hotel}}">
+      <block wx:for="{{orderList}}" wx:key="index" wx:for-item="order">
+        <swiper-item>
+          <view class="hotel-card-background v-stack" style="background-size: {{screenWidth - 50}}px 270rpx;">
+            <view class="h-stack">
+              <!-- <view class="hotel-image"></view> -->
+              <image class="hotel-image" src="/images/image.jpg" mode="aspectFit"/>
+              <view style="flex: 1;"></view>
+              <view class="v-stack hotel-info" >
+                <view class="hotel-name">{{order.store.name}}</view>
+                <view class="hotel-date">{{order.liveOutAt}}离店</view>
+                <view class="hotel-room-num">{{order.room.nickNum}}</view>
+              </view>
+            </view>
+            <view style="flex: 1;"></view>
+            <view class="open-lock-button" data-device='{{order.room.deviceId}}' 
+            data-code='{{order.store.code}}' 
+            data-id="{{order.id}}" hover-class="open-lock-button-hover" bind:tap="onOpenLock">点击开锁</view>
+          </view>
+        </swiper-item>
+      </block>
+    </swiper>
+  </block>
+  <block wx:else>
+    <view wx:if="{{isLogin === true}}" class="hotel-not-card" style="width: {{screenWidth}}px; height: 200rpx;">
+      <view style="font-size: 28rpx; font-weight: 500; color: #9E9E9E;">暂无该门店入住订单</view>
+    </view>
+    <view wx:else class="hotel-not-card" style="width: {{screenWidth}}px; height: 200rpx;">
+      <!-- <view style="font-size: 28rpx; font-weight: 500; color: #9E9E9E;">登录获得更多权限</view> -->
+      <view class="button-bar" hover-class="button-hover" style="margin-top: 32rpx;" bind:tap="onLogin">登录获得更多权限</view>
+    </view>
+  </block>
+
+ <!-- 功能模块 -->
+ 
+ <!-- <view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;">
+  <block wx:for="{{oneRows}}" wx:key="index" wx:for-item="row">
+    <button-bar title="{{row.name}}" style="width: {{oneRows.length === 2 ? '50%' : '100%'}};" imgSrc='{{row.icon}}' bind:tap="onPublic" data-row="{{row}}"></button-bar>
+  </block>
+</view> -->
+
+<!-- 功能模块 - 9宫格布局，每行4个 -->
+<view class="function-grid">
+   <view class="grid-item" wx:for="{{functionGrid}}" wx:key="index" wx:for-item="item" bind:tap="onGridItemTap" data-item="{{item}}">
+     <image class="grid-icon" src="{{item.icon}}" mode="aspectFit"></image>
+     <text class="grid-title">{{item.name}}</text>
+   </view>
+ </view>
+
+<!-- 
+<view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;">
+  <block wx:for="{{towRows}}" wx:key="index" wx:for-item="row">
+    <button-bar wx:if="{{towRows.length === 3}}" title="{{row.name}}" showRight="false" contentLeft='12' titleLeft='2' style="width: 33%;" font='14' imgSrc='{{row.icon}}' bind:tap="onPublic" data-row="{{row}}"></button-bar> 
+    <button-bar wx:else title="{{row.name}}" style="width: {{oneRows.length === 2 ? '50%' : '100%'}};" imgSrc='{{row.icon}}' bind:tap="onPublic" data-row="{{row}}"></button-bar>
+  </block>
+</view>
+
+<view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;">
+  <button-v title="WI-FI" style="width: 25%;" imgSrc='/images/ic_wifi.png' bind:tap="wifiPage"></button-v>
+  <button-v title="核销码" style="width: 25%;" imgSrc='/images/ic_interests.png'  bind:tap="couponPage"></button-v>
+  <button-v title="住中服务" style="width: 25%;" imgSrc='/images/ic_service.png'  bind:tap="servicePage"></button-v>
+  <button-v title="送物" style="width: 25%;" imgSrc='/images/ic_delivering.png' bind:tap="deliverPage"></button-v>
+</view>
+
+<view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;">
+  <button-bar title="更多" showRight='false' contentLeft='12' titleLeft='2' style="width: 33%;" font='15' imgSrc='/images/ic_more.png' bind:tap="morePage"></button-bar>
+  <button-bar title="评价" showRight='false' contentLeft='12' titleLeft='2' style="width: 33%;" font='15' imgSrc='/images/ic_evaluation.png' bind:tap="reviewPage"></button-bar>
+
+  <button-bar title="我的" showRight="false" contentLeft='12' titleLeft='2' style="width: 33%;" font='15' imgSrc='/images/ic_mine.png' bind:tap="minePage"></button-bar>
+</view>
+
+<view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;">
+  <button-bar title="{{storeContactPhone}}" bindtap="callPhone" style="width: 100%;" imgSrc='/images/image.jpg' rightImgSrc='/images/ic_tel.png' ></button-bar>
+</view> -->
+
+<view style="width: 200rpx;">
+  <button-v title="测试NFC"  imgSrc='/images/ic_delivering.png' bind:tap="devTest"></button-v>
+</view>
+
+<!-- 这个是测试的
+<view style="padding: 20rpx;margin-left: 100rpx;">
+  {{blueStatus}}
+  {{connectState}}
+</view> -->
+
+
+<view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;">
+  <button-bar title="{{storeContactPhone}}" bindtap="callPhone" style="width: 100%;" imgSrc='/images/image.jpg' rightImgSrc='/images/ic_tel.png' ></button-bar>
+</view>
+
+
+<view class="h-stack" style="display: none;">
+  <view style="flex: 1;"></view>
+  <view class="v-stack consult-button" bind:tap="onCustomer">
+    <image class="consult-button-img" src="/images/ic_speaking_max_normal2.png" mode="aspectFit"/>
+    <view class="consult-button-title">点击按钮咨询前台</view>
+  </view>
+  <view style="flex: 1;"></view>
+</view>
+
+<view class="safe-bottom"></view>
+</scroll-view>

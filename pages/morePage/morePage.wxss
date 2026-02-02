@@ -1,0 +1,45 @@
+/* pages/morePage/morePage.wxss */
+
+.items-bacgournd {
+  /* padding-left: 20rpx;
+  padding-right: 20rpx; */
+  background-color: rgb(255, 255, 255);
+  border-radius: 40rpx;
+  margin-left: 30rpx;
+  margin-right: 30rpx;
+  margin-top: 20rpx;
+  
+}
+
+.item-content {
+  padding-top: 30rpx;
+  padding-bottom: 30rpx;
+  padding-left: 40rpx;
+  padding-right: 32rpx;
+}
+
+.title-label {
+  color: #4D4F55;
+  font-size: 30rpx;
+  font-weight: 500;
+} 
+
+.item-hover {
+  background-color: #9ea3ac07;
+  transform: scale(0.98);
+  border-radius: 40rpx;
+
+}
+
+
+.modal-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #303336;
+}
+
+.modal-subtitle {
+  font-size: 28rpx;
+  color: #9E9E9E;
+  font-weight: 500;
+}

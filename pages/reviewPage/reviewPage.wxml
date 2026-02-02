@@ -1,0 +1,32 @@
+<!--pages/subPage/reviewPage/reviewPage.wxml-->
+<nav-bar title="评价" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<scroll-view class="scroll-page" scroll-y="true" style="height: {{safeHeight}}px;">
+  <block >
+    <view class="review-background v-stack" style="background-size: {{screenWidth - 50}}px 270rpx;">
+        <view class="h-stack">
+          <!-- <view class="hotel-image"></view> -->
+          <image class="review-image" src="/images/image.jpg" mode="aspectFit"/>
+          <view style="flex: 1;"></view>
+          <view class="v-stack review-info" >
+           <view class="hotel-name">{{selectedOrderData.store.name}}</view>
+           <view class="hotel-date">{{selectedOrderData.liveOutAt}}离店</view>
+           <view class="hotel-room-num">{{selectedOrderData.room.nickNum}}</view>
+          </view>
+        </view>
+        <view style="flex: 1;"></view>
+        <view class="review-button" hover-class="review-button-hover" bind:tap="onEditReview" data-item="{{review.id}}">去评价</view>
+      </view>
+  </block>
+  <view style="height: 140rpx; padding-bottom: env(safe-area-inset-bottom);  padding-bottom: 30rpx;"></view>
+</scroll-view>
+
+
+<view class="bottom-bar h-stack" style="padding-top: 26rpx; border-top: 2rpx solid #D7E2FF">
+  <view class="button-item" hover-class="button-hover" style="width: 100%; margin-left: 32rpx;margin-top: -20rpx;" bind:tap="onHistoryPage">
+    <view class="bottom-title" >历史评价</view>
+  </view>
+  <!-- <view class="button-item" hover-class="button-hover" style="width: 50%; margin-right: 32rpx;" bind:tap="onTeasingPage">
+    <view class="bottom-title">我要吐槽</view>
+  </view> -->
+</view>

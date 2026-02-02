@@ -1,0 +1,5 @@
+<!--Component/status-bar/status-bar.wxml-->
+<view class="v-stack button-content" >
+    <image class="button-icon" src="{{imgSrc}}" mode="aspectFit"/>
+    <view class="button-title">{{title}}</view>
+</view>

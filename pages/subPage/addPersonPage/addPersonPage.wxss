@@ -1,0 +1,58 @@
+/* pages/subPage/addPersonPage/addPersonPage.wxss */
+
+.header-content {
+  /* padding-left: 32rpx; 
+  padding-top: 36rpx; 
+  padding-bottom: 20rpx; */
+  margin-left: 32rpx;
+  margin-top: 36rpx;
+  margin-bottom: 20rpx;
+  width: 100%;
+}
+
+.title-label {
+  color: #4D4F55;
+  font-size: 30rpx;
+  font-weight: 500;
+} 
+
+
+.leave-background {
+  background-color: rgb(255, 255, 255);
+  border-radius: 46rpx;
+  border: 2rpx solid #AAB5D1; 
+  height:88rpx;
+  margin-left: 30rpx;
+  margin-right: 30rpx;
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+  padding-top: 6rpx;
+  padding-bottom: 6rpx;
+}
+
+.input {
+  height: 88rpx; 
+  font-size: 30rpx;
+}
+
+.button-bar {
+  font-size: 34rpx;
+  color: #4D4F55;
+  font-weight: 600;
+  background-color: white;
+  padding-top: 16rpx;
+  padding-bottom: 16rpx;
+  padding-left: 50rpx;
+  padding-right: 50rpx;
+  border-radius: 50rpx;
+  align-items: center;
+  text-align: center;
+  border: 2rpx solid #D7E2FF;
+  margin-left: 32rpx;
+  margin-right: 32rpx;
+}
+
+.button-hover {
+  background-color: #9ea3ac1c;
+  transform: scale(0.98);
+}

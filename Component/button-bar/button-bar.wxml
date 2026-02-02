@@ -1,0 +1,10 @@
+<!--Component/button-bar/button-bar.wxml-->
+<view class="h-stack button-content" hover-class="button-hover" style="padding-left: {{contentLeft*2}}rpx; padding-right: {{contentLeft*2}}rpx; " bind:tap="handleBack">
+    <image class="button-icon" src="{{imgSrc}}" mode="aspectFit"/>
+    <view class="button-title" style="padding-left: {{titleLeft*2}}rpx; font-size: {{font*2}}rpx;">{{title}}</view>
+    <block wx:if="{{showRight === 'true'}}">
+      <view style="flex: 1;"></view>
+      <image class="button-right" src="{{rightImgSrc}}" mode="aspectFit"/>
+    </block>
+
+  </view>

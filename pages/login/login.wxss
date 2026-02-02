@@ -1,0 +1,17 @@
+/* pages/login/login.wxss */
+
+
+.mini-btn{
+  /* margin-right: 10rpx; */
+  padding-left: 30rpx;
+  padding-right: 30rpx;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  color: white;
+  background-color: #3F74F8;
+}
+
+.privacy-title {
+  font-size: 26rpx;
+  color: #999999;
+}

@@ -1,0 +1,63 @@
+<nav-bar title="返回" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<view class="chat-container">
+  <scroll-view id="sceollId" bindrefresherrefresh="handleScrollToupper" refresher-triggered="{{loading}}" refresher-default-style="none" refresher-enabled scroll-top="{{scrollTop}}" class="chat-list" hold-keyboard="{{true}}" scroll-y scroll-into-view="{{toBottom}}" scroll-with-animation="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <!-- 加载中提示 -->
+    <view class="loading" wx:if="{{loading}}">
+      <!-- <van-loading type="spinner" size="20">加载中...</van-loading> -->
+    </view>
+    <!-- 时间显示 -->
+    <view class="time-info" style="font-size: {{24 * fontSizeScale}}rpx">
+      <text>{{data}}</text>
+    </view>
+    <!-- 消息列表 -->
+    <view class="message-list">
+      <view class="message-item {{item.type === 1 ? 'mine' : ''}}" wx:for="{{content}}" wx:key="index" id="item{{index}}">
+
+        
+        <image wx:if="{{item.type==0}}" class="avatar mine-avatar" src="{{mineAvatorSrc}}" />
+        <image wx:if="{{item.type==1}}"class="avatar other-avatar" src="{{himAvatorSrc}}" />
+        <image wx:if="{{item.type==3}}"class="avatar other-avatar" src="{{himAvatorSrc}}" />
+
+
+        <!-- <view wx:if="{{item.type==0 || item.type==1}}" class="message-bubble {{item.type === 1 ? 'mine-bubble' : 'other-bubble'}}" style="font-size: {{32 * fontSizeScale}}rpx">
+          <text>{{item.text}}</text>
+        </view> -->
+
+        <view wx:if="{{item.type==0}}" class="message-bubble other-bubble" style="font-size: {{32 * fontSizeScale}}rpx">
+          <text>{{item.text}}</text>
+        </view>
+
+        <view wx:if="{{item.type==1}}" class="message-bubble mine-bubble" style="font-size: {{32 * fontSizeScale}}rpx">
+          <text>{{item.text}}</text>
+        </view>
+
+        <view wx:if="{{item.type==3}}">
+          <!-- <text>{{item.text}}</text> -->
+
+          <view wx:for="{{item.contentArr}}" wx:for-item="item1" wx:for-index="index" wx:key="item1">
+            <view class="item-tx" bind:tap="selectHelp" data-content='{{item1.content}}'>
+              <view class="item-text">{{ item1.content }}</view>
+              <view wx:if="{{index !=0}}" class="arrow">›</view>
+            </view>
+          </view>
+
+
+        </view>
+
+
+
+
+      </view>
+    </view>
+    <view wx:if="{{keyboardHeight}}" style="height:{{keyboardHeight}}px"></view>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="input-area" style="bottom:{{keyboardHeight}}px">
+    <textarea class="message-input" style="font-size: {{32 * fontSizeScale}}rpx" value="{{inputMessage}}" maxlength="-1" placeholder="请输入消息" bindinput="onInput" bindfocus="onFocus" bindconfirm="sendMess" confirm-type="send" hold-keyboard="{{true}}" focus="{{keepFocus}}" adjust-position="{{false}}" cursor-spacing="20" fixed="{{true}}" show-confirm-bar="{{false}}" />
+    <view class="send-btn" bindtap="sendMess" wx:if="{{inputMessage}}" style="font-size: {{32 * fontSizeScale}}rpx">
+      发送
+    </view>
+  </view>
+</view>

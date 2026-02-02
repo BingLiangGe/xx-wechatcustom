@@ -1,0 +1,66 @@
+/* Component/toast/toast.wxss */
+
+.mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup-content {
+  background: #fff;
+  border-radius: 40rpx;
+  padding-top: 40rpx;
+  padding-left: 30rpx;
+  padding-right: 30rpx;
+  padding-bottom: 40rpx;
+  position: relative;
+  max-width: 600rpx;
+  min-width: 100px;
+}
+
+
+.popup-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.popup-icon-animation {
+  width: 36px;
+  height: 36px;
+  
+  /* 兼容写法 */
+  -webkit-animation: spin 1.2s linear infinite;
+  animation: spin 1.2s linear infinite;
+  /* margin-top: 60rpx; */
+}
+
+.popup-title {
+  padding-top: 16rpx;
+  font-size: 34rpx;
+  color: #9E9E9E;
+}
+.close-btn {
+  position: absolute;
+  right: 20rpx;
+  top: 20rpx;
+  font-size: 40rpx;
+  color: #999;
+}
+
+/* 带厂商前缀的动画定义 */
+@-webkit-keyframes spin {
+  from { -webkit-transform: rotate(0deg); }
+  to { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

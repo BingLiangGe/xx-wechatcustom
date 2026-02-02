@@ -1,0 +1,146 @@
+/* pages/subPage/continuePage/continuePage.wxss */
+
+.items-bacgournd {
+  /* padding-left: 20rpx;
+  padding-right: 20rpx; */
+  background-color: rgb(255, 255, 255);
+  border-radius: 40rpx;
+  margin-left: 30rpx;
+  margin-right: 30rpx;
+  margin-top: 30rpx;
+  
+}
+
+.item-content {
+  padding-top: 30rpx;
+  padding-bottom: 30rpx;
+  padding-left: 40rpx;
+  padding-right: 32rpx;
+}
+
+.title-label {
+  background-position: center; 
+  background-repeat: no-repeat;
+  text-align: center;
+  background-size: 100% 100%;
+  height: auto;
+  color: #4D4F55;
+  font-size: 30rpx;
+  font-weight: 500;
+} 
+
+.subtitle-label {
+  color: #9E9E9E;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.leave-background {
+  background-color: rgb(255, 255, 255);
+  border-radius: 40rpx;
+  border: 2rpx solid #AAB5D1; 
+  height:376rpx;
+  margin-left: 30rpx;
+  margin-right: 30rpx;
+  padding: 32rpx;
+}
+
+.button-bar {
+  font-size: 34rpx;
+  color: #4D4F55;
+  font-weight: 600;
+  background-color: white;
+  padding-top: 16rpx;
+  padding-bottom: 16rpx;
+  padding-left: 50rpx;
+  padding-right: 50rpx;
+  border-radius: 50rpx;
+  align-items: center;
+  text-align: center;
+  border: 2rpx solid #D7E2FF;
+  margin-left: 32rpx;
+  margin-right: 32rpx;
+}
+
+.button-hover {
+  background-color: #9ea3ac1c;
+  transform: scale(0.98);
+}
+
+
+
+ 
+.list {
+  text-align: center;
+  display: flex;
+}
+ 
+ .item {
+  display: inline-block;
+  /* width: 30px;
+  height: 30px;
+  background-color: blue;
+  color: white;
+  text-align: center;
+  line-height: 30px;
+  margin-right: 20px; */
+
+  width: 40px;
+  height: 40px;
+  background: #888;
+  clip-path: polygon(
+    50% 0%,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+}
+ .item.active{
+  background-color: #f5c518;
+}
+
+
+.star {
+  position: relative;
+  display: block;
+  width: 0;
+  height: 0;
+  margin: 50px;
+  border-right: 50px solid transparent;
+  border-bottom: 35px solid #f5c518;
+  border-left: 50px solid transparent;
+  /* transform: rotate(35deg); */
+  transform: scale(0.6) rotate(35deg);
+}
+
+.star::before {
+  content: '';
+  position: absolute;
+  top: -26px;
+  left: -32px;
+  width: 0;
+  height: 0;
+  border-bottom: 40px solid #f5c518;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  transform: rotate(-35deg);
+}
+
+.star::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: -53px;
+  width: 0;
+  height: 0;
+  border-right: 50px solid transparent;
+  border-bottom: 35px solid #f5c518;
+  border-left: 50px solid transparent;
+  transform: rotate(-70deg);
+}

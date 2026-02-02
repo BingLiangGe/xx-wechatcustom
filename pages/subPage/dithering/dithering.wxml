@@ -1,0 +1,9 @@
+<!--pages/subPage/dithering/dithering.wxml-->
+<nav-bar title="实验室" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<view class="container">
+  <canvas type="2d" id="myCanvas" style="width: 300px; height: 180px;"></canvas>
+  <button bindtap="loadImageAndProcess">选择图片并处理</button>
+  <button bindtap="saveImage">保存</button>
+  <view style="height: 80px;"></view>
+</view>

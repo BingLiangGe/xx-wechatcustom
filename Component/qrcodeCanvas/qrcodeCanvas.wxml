@@ -1,0 +1,2 @@
+<!--Component/qrcodeCanvas/qrcodeCanvas.wxml-->
+<canvas type="2d" id="qrcode" class="item-content-title-image" style="width: {{width}}rpx; height: {{width}}rpx;"/>

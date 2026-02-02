@@ -1,0 +1,294 @@
+/* pages/main/main.wxss */
+.scrollarea {
+  /* flex: 1; */
+  /* overflow-y: hidden; */
+  width: 100%;
+}
+/* ################### 酒店卡片模块 ################### */
+.hotel-card-background {
+  background-color: white;
+  border-radius: 40rpx;
+  padding-left: 30rpx;
+  padding-top: 30rpx;
+  padding-bottom: 30rpx;
+  padding-right: 30rpx;
+  border: 2rpx solid rgba(217, 223, 236, 0.6);
+  height: 270rpx;
+  margin-left: 10rpx;
+  margin-right: 10rpx;
+}
+
+.hotel-not-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hotel-image {
+  width: 128rpx;
+  height: 128rpx;
+  border: 2rpx solid rgba(217, 223, 236, 0.6);
+  border-radius: 20rpx;
+}
+
+.hotel-info {
+  text-align: right;
+}
+
+.hotel-name {
+  font-size: 34rpx;
+  color: #303336;
+}
+
+.hotel-date {
+  font-size: 28rpx;
+  color: #9E9E9E;
+}
+
+.hotel-room-num {
+  font-size: 40rpx;
+  color: #303336;
+  font-weight: 600;
+}
+
+.open-lock-button {
+  padding-top: 20rpx;
+  padding-bottom: 20rpx;
+  color: white;
+  /* background-color: #3F74F8; */
+  background-color: #6de5ab;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: bold;
+  border-radius: 50rpx;
+  font-weight: 600;
+}
+
+.open-lock-button-hover {
+  /* background-color: #214DBA; */
+  background-color: #6de5ab;
+  transform: scale(0.98);
+}
+
+/* 功能模块 */
+.consult-button {
+  align-items: center;
+}
+.consult-button-img {
+  width: 120rpx;
+  height: 120rpx;
+}
+.consult-button-title {
+  font-size: 28rpx;
+  color: #9E9E9E;
+}
+
+
+.login-title {
+  color: rgb(0, 0, 0);
+  font-size: 36rpx;
+}
+
+.mini-btn{
+  /* margin-right: 10rpx; */
+  padding-left: 30rpx;
+  padding-right: 30rpx;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  color: white;
+  background-color: #3F74F8;
+}
+
+.privacy-title {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.button-bar {
+  font-size: 34rpx;
+  color: #4D4F55;
+  font-weight: 600;
+  background-color: white;
+  padding-top: 16rpx;
+  padding-bottom: 16rpx;
+  padding-left: 50rpx;
+  padding-right: 50rpx;
+  border-radius: 50rpx;
+  align-items: center;
+  text-align: center;
+  border: 2rpx solid #D7E2FF;
+  margin-left: 32rpx;
+  margin-right: 32rpx;
+}
+
+.button-hover {
+  background-color: #9ea3ac1c;
+  transform: scale(0.98);
+}
+
+
+/* 功能模块 - 9宫格布局，每行4个 */
+.function-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20rpx 16rpx;
+  background-color: #f5f5f5;
+}
+
+.grid-item {
+  flex: 0 0 22%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 10rpx;
+  background-color: white;
+  border-radius: 20rpx;
+  margin: 0 1.5% 20rpx 1.5%;
+  box-sizing: border-box;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.grid-item:active {
+  transform: scale(0.95);
+  box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+.grid-icon {
+  width: 68rpx;
+  height: 68rpx;
+  margin-bottom: 12rpx;
+}
+
+.grid-title {
+  font-size: 26rpx;
+  color: #303336;
+  text-align: center;
+}
+
+
+
+/* 广告轮播图 */
+
+/* 外层容器 */
+.banner-wrapper {
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+/* swiper */
+.banner-swiper {
+  width: 100%;
+  height: 360rpx;
+  border-radius: 28rpx;
+  overflow: hidden;
+}
+
+/* 单个 banner */
+.banner-item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* 背景图 */
+.banner-img {
+  width: 100%;
+  height: 100%;
+}
+
+/* 左侧文字内容 */
+.banner-content {
+  position: absolute;
+  left: 40rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #000;
+}
+
+/* 品牌名 */
+.brand {
+  font-size: 56rpx;
+  font-weight: 600;
+  font-family: serif;
+}
+
+/* 描述行 */
+.desc {
+  margin-top: 16rpx;
+  display: flex;
+  align-items: center;
+}
+
+.flag {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 10rpx;
+}
+
+.desc-text {
+  font-size: 26rpx;
+  color: #333;
+}
+
+/* 指示点位置微调 */
+/* .banner-swiper .wx-swiper-dots {
+  bottom: 24rpx;
+} */
+
+.banner-swiper .wx-swiper-dots {
+  display: none;
+}
+
+
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+}
+
+.notice-icon {
+  width: 86rpx;
+  height: 86rpx;
+  border-radius: 50%;
+  /* background: #ff4d4f; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge {
+  /* position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background: #ff3b30;
+  color: #fff;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  border-radius: 8px; */
+
+  position: absolute;
+
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 50%;
+  background: #ff4d4f;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  margin-top: -50rpx;
+  margin-left: 50rpx;
+}
+
+.notice-icon image {
+  width: 32rpx;
+  height: 32rpx;
+}
+

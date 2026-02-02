@@ -1,0 +1,31 @@
+<nav-bar title="返回" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+<scroll-view
+  class="page"
+  scroll-y="true"
+  enhanced="true"
+  show-scrollbar="false"
+  style="height: {{windowHeight-88}}px;"
+>
+  <block wx:for="{{messageList}}" wx:key="id">
+    <view class="row">
+      <!-- 头像 -->
+      <view class="avatar-box">
+        <image class="avatar" src="/images/mesico.png" />
+        <view wx:if="{{item.dot}}" class="red-dot"></view>
+      </view>
+
+      <!-- 文字区域 -->
+      <view class="text-box">
+        <view class="line1">
+          <text class="title">{{item.title}}</text>
+          <text class="time">{{item.time}}</text>
+        </view>
+        <view class="line2">
+          <text class="sub">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</scroll-view>
+
+

@@ -1,0 +1,13 @@
+<!--pages/HotelList/HotelList.wxml-->
+<nav-bar title="选择酒店" bind:back="onNavBack"></nav-bar>
+
+<view class="v-stack items-bacgournd">
+  <block wx:for="{{hotelList}}" wx:key="index" wx:for-item="hotel">
+    <view class="h-stack item-content" bind:tap="onRow" data-hotel="{{hotel}}">
+      <view class="item-title">{{hotel.name}}</view>
+      <view style="flex: 1;"></view>
+      <image wx:if="{{hotel.id === selectedStore.id}}" class="item-right-img" src="/images/ic_selected.png" mode="aspectFit"/>
+    </view>
+    <view class="line-view" wx:if="{{hotelList.length-1 > index}}" hidden="{{hotelList.length === index}}"></view>
+  </block>
+</view>

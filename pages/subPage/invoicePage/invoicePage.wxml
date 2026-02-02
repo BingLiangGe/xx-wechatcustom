@@ -1,0 +1,44 @@
+<!--pages/subPage/invoicePage/invoicePage.wxml-->
+<nav-bar title="开发票" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<scroll-view class="scroll-page" scroll-y="true" style="height: {{safeHeight}}px;">
+  <view class="v-stack items-bacgournd">
+    <view class="h-stack item-content" bind:tap="onSelectedType">
+      <view class="title-label">发票类型</view>
+      <view style="flex: 1;"></view>
+		  <view class="subtitle-label">{{billType}}</view>
+      <image src="/images/ic_right.png" mode="aspectFit" style="width: 48rpx; height: 48rpx;"/>
+    </view>
+    <view class="line-view"></view>
+    <view class="h-stack item-content" bind:tap="onEmailPage">
+      <view class="title-label">接收邮箱</view>
+      <view style="flex: 1;"></view>
+		  <view class="subtitle-label">{{billEmail}}</view>
+      <image src="/images/ic_right.png" mode="aspectFit" style="width: 48rpx; height: 48rpx;"/>
+    </view>
+    <view class="line-view"></view>
+    <view class="h-stack item-content" bind:tap="onSelectedFormat">
+      <view class="title-label">发票格式</view>
+      <view style="flex: 1;"></view>
+		  <view class="subtitle-label">{{billFormat}}</view>
+      <image src="/images/ic_right.png" mode="aspectFit" style="width: 48rpx; height: 48rpx;"/>
+    </view>
+    <view class="line-view"></view>
+
+    <view class="h-stack item-content" bind:tap="onSelectedTitle">
+        <view class="title-label">发票抬头</view>
+        <view style="flex: 1;"></view>
+        <view class="subtitle-label">{{billCompanyName}}</view>
+        <image src="/images/ic_right.png" mode="aspectFit" style="width: 48rpx; height: 48rpx;"/>
+      </view>
+  </view>
+  <view class="h-stack" style="padding-left: 32rpx; padding-top: 36rpx; padding-bottom: 20rpx;">
+    <view class="title-label">备注留言</view>
+    <view style="flex: 1;"></view>
+  </view>
+  <view class="leave-background">
+    <textarea style="height: 376rpx;" placeholder="请输入备注留言" value="{{remark}}" bindinput="markInput"/>
+  </view>
+
+  <view class="button-bar" hover-class="button-hover" style="margin-top: 32rpx;" bind:tap="onSubmitTap">提交申请</view>
+</scroll-view>

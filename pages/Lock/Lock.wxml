@@ -1,0 +1,94 @@
+<!--pages/Lock/Lock.wxml-->
+<nav-bar title="" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+<!-- <view style="width: 100%; height: 140rpx; background-color: rebeccapurple;"></view> -->
+
+<swiper style="width: {{screenWidth}}px; height: {{safeHeight}}px;" current="{{currentPage}}" previous-margin="0rpx" next-margin="0rpx" indicator-dots="{{keyType != 0 ? true : false}}" indicator-active-color="#3F74F8">
+  <swiper-item>
+    <scroll-view class="swiper-background" scroll-y="true"  style="height: {{safeHeight}}px; width: 100%;">
+      <view class="v-stack swiper-background">
+        <view class="lock-room-title">{{order.roomCO.nickNum}}</view>
+        <view class="lock-sub-title">蓝牙开锁</view>
+
+        <view wx:if="{{connectState === 0}}" class="z-stack lock-open" hover-class="lock-hover">
+          <image class="lock-open-img" src="/images/ic_lock_linking.png" mode="aspectFit"/>
+          <view class="lock-open-title">蓝牙连接...</view>
+        </view>
+        <view wx:elif="{{connectState === 1}}" class="z-stack lock-open" hover-class="lock-hover" bind:tap="onTapReLinkLock">
+          <image class="lock-open-img" src="/images/ic_lock_link_failure.png" mode="aspectFit"/>
+          <view class="lock-open-title">连接失败</view>
+        </view>
+        <view wx:elif="{{connectState === 2}}" class="z-stack lock-open" hover-class="lock-hover" bind:tap="onTapOpenLock">
+          <image class="lock-open-img" src="/images/ic_lock_off.png" mode="aspectFit"/>
+          <view class="lock-open-title">点击开锁</view>
+        </view>
+        <view wx:elif="{{connectState === 3}}" class="z-stack lock-open" hover-class="lock-hover">
+          <image class="lock-open-img" src="/images/ic_lock_on.png" mode="aspectFit"/>
+          <view class="lock-open-title">已打开</view>
+        </view>
+        <!-- <view class="lock-open" hover-class="lock-hover" style="background-image: url(/images/ic_lock_linking.png);">
+          <view class="lock-open-title">蓝牙连接...</view>
+        </view> -->
+
+        <view class="h-stack" style="padding-top: 40rpx;">
+          <view style="flex: 1;"></view>
+          <status-bar wx:if="{{connectState === 0}}" title="连接中" imgSrc='/images/ic_ble_online.png'></status-bar>
+          <status-bar wx:elif="{{connectState === 1}}" title="未连接" imgSrc='/images/ic_ble_offline.png'></status-bar>
+          <status-bar wx:elif="{{connectState === 2}}" title="已连接" imgSrc='/images/ic_ble_online.png'></status-bar>
+          <status-bar wx:elif="{{connectState === 3}}" title="已开锁" imgSrc='/images/ic_ble_online.png'></status-bar>
+          <status-bar wx:else title="蓝牙" imgSrc='/images/ic_ble_online.png'></status-bar>
+          <status-bar title="{{powerInfo.value}}%" imgSrc='{{powerInfo.icon}}'></status-bar>
+          <status-bar wx:if="{{connectState === 3}}" title="已开锁" imgSrc='/images/ic_unlock.png'></status-bar>
+          <status-bar wx:else title="未开锁" imgSrc='/images/ic_lock.png'></status-bar>
+          <view style="flex: 1;"></view>
+        </view>
+
+        <view class="h-stack" style=" padding-left: 16rpx; padding-right: 16rpx; margin-top: 60rpx; width: {{screenWidth - 16}}px; display: none;">
+          <view class="button-bar" style="width: 50%;" bind:tap="passwordSet">密码设置</view>
+          <view class="button-bar" style="width: 50%;" bind:tap="cardBind">卡证绑定</view>
+        </view>
+
+        <view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx; width: {{screenWidth - 16}}px; padding-top: 20rpx; padding-bottom: 40rpx;">
+          <button-bar title="蓝牙指引" style="width: 100%;" imgSrc='/images/ic_ble_5.png' rightImgSrc='/images/ic_right.png' bind:clickTap="bleguidePage"></button-bar>
+        </view>
+      </view>
+    </scroll-view>
+  </swiper-item>
+
+  <swiper-item wx:if="{{keyType != 0}}">
+    <scroll-view class="swiper-background" scroll-y="true"  style="height: {{safeHeight}}px; width: 100%;">
+      <view class="v-stack swiper-background" >
+        <view class="lock-room-title">{{order.roomCO.nickNum}}</view>
+        <view class="lock-sub-title">时效密码开锁</view>
+        <view class="lock-sub-title">5分钟内有效</view>
+        <view class="password-background">
+          <view class="password-background-border">
+            <block wx:if="{{keyType === 1}}">
+              <view class="password-title" style="align-items: center;text-align: center;">*{{passwordInfo}}</view>
+            </block> 
+            <block wx:else>
+            <view  class="qrcode-background">
+              <qrcodeCanvas width='275' content="{{qrcodeContent}}"></qrcodeCanvas>
+            </view>
+              
+            </block>
+          </view>
+        </view>
+        <block  wx:if="{{keyType === 1}}">
+          <view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx; margin-top: 80px; width: {{screenWidth - 16}}px;">
+            <view class="button-bar" style="width: 50%;" bind:tap="copyPassword">复制密码</view>
+            <view class="button-bar" style="width: 50%;" bind:tap="getOrderPassword">重新获取</view>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="qrcode-tips" style="margin-top: 60rpx;">请对准扫码区</view>
+          <!-- <view style="flex: 1;"></view> -->
+          <view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;  width: {{screenWidth - 16}}px;">
+            <view class="button-bar" style="width: 100%; margin-top: 80rpx;" bind:tap="getOrderPassword">刷新</view>
+          </view>
+          
+        </block>
+        
+      </view>
+    </scroll-view>
+  </swiper-item>
+</swiper>

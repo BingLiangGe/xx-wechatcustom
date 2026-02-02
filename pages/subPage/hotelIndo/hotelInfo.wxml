@@ -1,0 +1,60 @@
+<!--pages/subPage/hotelIndo/hotelInfo.wxml-->
+<nav-bar title="{{store.name}}" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+<view class="store-background" style="background-size: {{screenWidth - 50}}px 96px;">
+    <view class="h-stack store-info">
+          <!-- <view class="hotel-image"></view> -->
+      <image class="store-image" src="/images/image.png" mode="aspectFit"/>
+      <view style="flex: 1;"></view>
+      <view class="v-stack" >
+        <view class="store-name">亚朵酒店(南山科技园)</view>
+        <view class="h-stack">
+          <view style="flex: 1;"></view>
+          <image class="star-img" src="/images/ic_star_selected.png" mode="aspectFit"/>
+          <image class="star-img" src="/images/ic_star_selected.png" mode="aspectFit"/>
+          <image class="star-img" src="/images/ic_star_selected.png" mode="aspectFit"/>
+          <image class="star-img" src="/images/ic_star_selected.png" mode="aspectFit"/>
+          <image class="star-img" src="/images/ic_star_selected.png" mode="aspectFit"/>
+        </view>
+      </view>
+    </view>
+</view>
+
+<view class="srore-content-background" style="height: {{safeHeight - 106}}px;">
+  <view class="h-stack" style="width: {{screenWidth}}px; padding-top: 20rpx; padding-left: 12rpx; height: 68rpx;">
+    <block wx:for="{{bars}}" wx:key="index" wx:for-item="bar">
+      <view class="{{selectedIndex === bar.index ? 'selected-bar-select' : 'selected-bar'}} v-stack" bind:tap="selectedBar" data-bar="{{bar}}">
+        <view style="height: 60rpx;">{{bar.title}}</view>
+        <view class="{{selectedIndex === bar.index ? 'line-view-select' : 'line-view'}}"></view>
+      </view>
+    </block>
+    <view style="flex: 1;"></view>
+  </view>
+  <view style="border-bottom: 2rpx solid  #BAC6E1; margin-right: 32rpx; margin-left: 32rpx;"></view>
+
+  <scroll-view class="scrollarea" scroll-y="true"  style="height: {{safeHeight - 50 - 106 - 50}}px; width: {{screenWidth}}px;" bindscroll="onScroll" 
+  scroll-into-view="{{toView}}">
+    <block wx:for="{{contents}}" wx:key="index">
+      <view class="content-item" id="item{{index}}" >
+        <view wx:if="{{index != 0}}" class="content-name">{{item.name}}</view>
+        <view wx:if="{{index != 0}}" style="border-bottom: 2rpx solid  #BAC6E1; margin-right: 20rpx; margin-left: 20rpx; margin-bottom: 32rpx;"></view>
+        <text class="content-value">{{item.content}}</text>
+      </view>
+    </block>
+    <view class="safe-bottom"></view>
+  </scroll-view>
+
+</view>
+
+<view class="bottom-bar h-stack" style="padding-top: 16rpx; border-top: 2rpx solid #D7E2FF">
+  <view class="button-item" hover-class="button-hover" style="width: 80%; margin-left: 32rpx;" bind:tap="onTel">
+    <view class="bottom-title" >联系门店</view>
+  </view>
+
+  <view class="v-stack consult-button" style="width: 30%; margin-left: 32rpx;" bind:tap="onOpenQa">
+    <image class="consult-button-img" src="/images/ic_qa_icon.png" mode="aspectFit"/>
+    <view class="consult-button-title">常见问题</view>
+  </view>
+  <!-- <view class="button-item" hover-class="button-hover" style="width: 50%; margin-right: 32rpx;" bind:tap="onAddTitle">
+    <view class="bottom-title">添加发票抬头</view>
+  </view> -->
+</view>

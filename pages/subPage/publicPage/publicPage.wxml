@@ -1,0 +1,80 @@
+<!--pages/subPage/publicPage/publicPage.wxml-->
+<nav-bar title="" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<!-- <view class="v-stack swiper-background" style="overflow: auto;" > -->
+  <view class="" >
+  
+  <!-- 顶部 Tab -->
+  <view class="tab">
+      <view
+        class="tab-item"
+        :class="activeTab === 'unused' ? 'active' : ''"
+      bind:tap="activeTab1"
+      >
+        <view >申请中</view>
+        <view class="blue-line" wx:if="{{activeTab=='used'}}" ></view>
+
+      </view>
+      <view
+        class="tab-item"
+        :class="activeTab === 'used' ? 'active' : ''"
+        bind:tap="activeTab2"
+      >
+        
+        <view >已申请</view>
+        <view class="blue-line" wx:if="{{activeTab=='unused'}}" ></view>
+      </view>
+    </view>
+
+</view>
+
+<scroll-view class="scroll-page" scroll-y="true" style="height: {{safeHeight}}px;">
+ <!-- 优惠券列表 -->
+ <view class="list">
+      
+      <view style="padding: 10rpx;" wx:for="{{extensionRoomList}}" wx:key="id">
+        <view class="item" >
+        <view class="ta-item">
+          <view class="left">酒店名称</view>
+          <view class="right">{{item.store.name}}</view>
+        </view>
+         <view class="ta-item">
+          <view class="left">房间号</view>
+          <view class="right">{{item.room.nickNum}}</view>
+        </view>
+        <view class="ta-item">
+          <view class="left">要续住至</view>
+          <view class="right">{{item.extendStayTime}}</view>
+        </view>
+
+        
+        <view class="btn-row" wx:if="{{activeTab=='unused'}}">
+          <button class="btn-confirm" bind:tap="extensionRoom">点击续卡</button>
+          <button class="btn-cancel" bind:tap="details" data-id='{{item.id}}'>查看详情</button>
+        </view>
+
+
+      </view>
+
+      
+      </view>
+
+
+
+
+
+
+   
+
+    </view>
+
+  </scroll-view>
+
+
+    <view style="height: 200rpx;"></view>
+    <view class="btn">
+      <view class="button-bar" bind:tap="extensionRoom" wx:if="{{activeTab=='used'}}" >点击续房</view>
+
+      <!-- <view class="button-bar" bind:tap="extensionRoom" wx:if="{{activeTab=='unused'}}" >点击续卡</view> -->
+    </view>
+   

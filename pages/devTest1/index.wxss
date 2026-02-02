@@ -1,0 +1,49 @@
+/* pages/SubPages/nfcPage/nfcPage.wxss */
+
+.header-view {
+  padding-left: 15px;
+  padding-top: 15px;
+  padding-right: 15px;
+  margin-bottom: 15px;
+}
+
+.header-title-label {
+  color: rgb(2, 2, 2);
+  font-size: 30rpx;
+  font-weight: bold;
+} 
+.header-subtitle-label {
+  color: rgb(88, 84, 84);
+  font-size: 28rpx;
+  padding-top: 5px;
+} 
+
+.title-label {
+  font-size: 15px;
+}
+.subtitle-label {
+  color: rgb(88, 84, 84);
+  font-size: 26rpx;
+} 
+
+.row-content {
+  padding-left: 15px;
+  padding-right: 15px;
+  padding: 10px;
+  padding-bottom: 10px;
+}
+
+.dislink-button {
+  width: 90%;
+  color: white;
+  padding-left: 13px;
+  padding-right: 13px;
+  padding-top:8px;
+  padding-bottom: 8px;
+  background-color: red;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: bold;
+  border-radius: 15px;
+  margin-top: 10px;
+}

@@ -1,0 +1,12 @@
+<!--pages/subPage/addPersonPage/addPersonPage.wxml-->
+<nav-bar title="添加同住信息" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<view class="h-stack header-content">
+    <view class="title-label"> </view>
+    <view style="flex: 1;"></view>
+  </view>
+  <view class="leave-background">
+    <input class="input" type="text" value="{{name}}" placeholder="输入您的姓名" bindinput="markInput"/>
+  </view>
+
+  <view class="button-bar" hover-class="button-hover" style="margin-top: 32rpx;" bind:tap="onSubmitTap">保存</view>

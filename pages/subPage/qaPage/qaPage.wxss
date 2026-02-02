@@ -1,0 +1,32 @@
+/* pages/subPage/qaPage/qaPage.wxss */
+
+.content-background {
+  background-color: white;
+  border-radius: 40rpx;
+  /* border: 2rpx solid rgba(217, 223, 236, 0.6); */
+  margin-left: 32rpx;
+  margin-right: 32rpx;
+}
+
+.content-item {
+  padding: 20rpx;
+}
+
+.content-name {
+  font-size: 28rpx;
+  font-weight: 400;
+  color: #4D4F55;
+  padding-top: 32rpx;
+  padding-bottom: 16rpx;
+  padding-left: 12rpx;
+}
+
+.content-value {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #303336;
+  padding-left: 12rpx;
+  padding-right: 12rpx;
+  text-indent: 2em;
+  line-height: 1.0;
+}

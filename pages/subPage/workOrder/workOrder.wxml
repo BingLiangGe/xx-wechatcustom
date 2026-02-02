@@ -1,0 +1,74 @@
+<!--pages/subPage/publicPage/publicPage.wxml-->
+<nav-bar title="返回" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<!-- <view class="v-stack swiper-background" style="overflow: auto;" > -->
+  <view class="" >
+  
+  <!-- 顶部 Tab -->
+  <view class="tab">
+      <view
+        class="tab-item"
+        :class="activeTab === 'unused' ? 'active' : ''"
+      bind:tap="activeTab1"
+      >
+        <view >处理中</view>
+        <view class="blue-line" wx:if="{{activeTab=='used'}}" ></view>
+
+      </view>
+      <view
+        class="tab-item"
+        :class="activeTab === 'used' ? 'active' : ''"
+        bind:tap="activeTab2"
+      >
+        
+        <view >已处理</view>
+        <view class="blue-line" wx:if="{{activeTab=='unused'}}" ></view>
+      </view>
+    </view>
+
+</view>
+
+<scroll-view class="scroll-page" scroll-y="true" style="height: {{safeHeight}}px;">
+ <!-- 优惠券列表 -->
+ <view class="list">
+      
+      <view style="padding: 10rpx;" wx:for="{{extensionRoomList}}" wx:key="id">
+        <view class="item"  data-id='{{item.id}}'>
+        <view class="ta-item">
+          <view class="left">工单类型</view>
+          <view class="right" wx:if="{{item.type==1}}">续房</view>
+          <view class="right" wx:if="{{item.type==2}}">换房</view>
+          <view class="right" wx:if="{{item.type==3}}">清洁</view>
+          <view class="right" wx:if="{{item.type==4}}">开发票</view>
+          <view class="right" wx:if="{{item.type==5}}">送物</view>
+
+        </view>
+         <view class="ta-item">
+          <view class="left">工单号</view>
+          <view class="right">{{item.orderNumber}}</view>
+        </view>
+        <view class="ta-item">
+          <view class="left">昨天</view>
+          <view class="right" wx:if="{{item.status==1}}">已完成</view>
+          <view class="right" wx:if="{{item.status==0}}">处理中</view>
+        </view>
+      </view>
+      </view>
+
+
+
+
+
+
+   
+
+    </view>
+
+  </scroll-view>
+
+
+    <view style="height: 200rpx;"></view>
+    <view class="btn" style="display: none;">
+      <view class="button-bar" bind:tap="replaceRoom"  >点击换房</view>
+    </view>
+   

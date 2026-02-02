@@ -1,0 +1,13 @@
+<!--pages/subPage/bleGuide/bleGuide.wxml-->
+<nav-bar title="" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+<scroll-view class="scroll-page" scroll-y="true"  style="height: {{safeHeight}}px;">
+  <block wx:for="{{guides}}" wx:key="index" wx:for-item="guide">
+  <view class="v-stack guide-background">
+    <image src="{{guide.icon}}" mode="aspectFit" style="width: 252rpx; height: 252rpx; padding-top: 40rpx;"/>
+    <view class="guide-title">{{guide.title}}</view>
+    <view class="guide-subtitle">{{guide.subtitle}}</view>
+  </view>
+  </block>
+  <view style="height: 40rpx;"></view>
+</scroll-view>

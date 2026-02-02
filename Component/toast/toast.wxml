@@ -1,0 +1,11 @@
+<!--Component/toast/toast.wxml-->
+<view wx:if="{{show}}" class="mask" catchtap="hidePopup">
+  <view class="popup-content" catchtap="preventTap">
+  <view style="text-align: center;">
+    
+    <image wx:if="{{animation}}" class="popup-icon-animation" src="{{values.icon}}" mode="aspectFit"/>
+    <image wx:else="" class="popup-icon" src="{{values.icon}}" mode="aspectFit"/>
+    <view class="popup-title">{{values.title}}</view>
+  </view>
+  </view>
+</view>
