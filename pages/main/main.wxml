@@ -10,15 +10,6 @@
   </view>
 
   <scroll-view class="scrollarea" scroll-y="true"  style="height: {{safeHeight}}px;">
-  <!-- 顶部背景图区域 - 占屏幕1/3 -->
-  <!-- <view class="background-container">
-    <image class="hotel-background" src="/images/hotel-background.jpg" mode="aspectFill"></image>
-    <view class="background-overlay"></view>
-  </view> -->
-
-
- 
-
 
   <view class="banner-wrapper">
   <swiper
@@ -44,28 +35,6 @@
 
   </swiper>
 </view>
-
-
-
-<!-- <swiper-item wx:for="{{extensionRoomList}}" wx:key="id">
-      <view class="banner-item">
-        <image
-          class="banner-img"
-          src="/images/hotel-background.jpg"
-          mode="aspectFill"
-        />
-      </view>
-    </swiper-item>
-
-    <swiper-item>
-      <view class="banner-item">
-        <image
-          class="banner-img"
-          src="/images/hotel-background.jpg"
-          mode="aspectFill"
-        />
-      </view>
-    </swiper-item> -->
 
 
 
@@ -104,13 +73,7 @@
     </view>
   </block>
 
- <!-- 功能模块 -->
- 
- <!-- <view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;">
-  <block wx:for="{{oneRows}}" wx:key="index" wx:for-item="row">
-    <button-bar title="{{row.name}}" style="width: {{oneRows.length === 2 ? '50%' : '100%'}};" imgSrc='{{row.icon}}' bind:tap="onPublic" data-row="{{row}}"></button-bar>
-  </block>
-</view> -->
+
 
 <!-- 功能模块 - 9宫格布局，每行4个 -->
 <view class="function-grid">
@@ -120,35 +83,21 @@
    </view>
  </view>
 
-<!-- 
-<view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;">
-  <block wx:for="{{towRows}}" wx:key="index" wx:for-item="row">
-    <button-bar wx:if="{{towRows.length === 3}}" title="{{row.name}}" showRight="false" contentLeft='12' titleLeft='2' style="width: 33%;" font='14' imgSrc='{{row.icon}}' bind:tap="onPublic" data-row="{{row}}"></button-bar> 
-    <button-bar wx:else title="{{row.name}}" style="width: {{oneRows.length === 2 ? '50%' : '100%'}};" imgSrc='{{row.icon}}' bind:tap="onPublic" data-row="{{row}}"></button-bar>
-  </block>
-</view>
 
-<view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;">
-  <button-v title="WI-FI" style="width: 25%;" imgSrc='/images/ic_wifi.png' bind:tap="wifiPage"></button-v>
-  <button-v title="核销码" style="width: 25%;" imgSrc='/images/ic_interests.png'  bind:tap="couponPage"></button-v>
-  <button-v title="住中服务" style="width: 25%;" imgSrc='/images/ic_service.png'  bind:tap="servicePage"></button-v>
-  <button-v title="送物" style="width: 25%;" imgSrc='/images/ic_delivering.png' bind:tap="deliverPage"></button-v>
-</view>
+<!-- 这里是测试的按钮 -->
+<view class="function-grid">
+   <view class="grid-item" bind:tap="devTest" >
+     <image class="grid-icon" src="/images/ic_delivering.png" mode="aspectFit"></image>
+     <text class="grid-title">测试NFC</text>
+   </view>
 
-<view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;">
-  <button-bar title="更多" showRight='false' contentLeft='12' titleLeft='2' style="width: 33%;" font='15' imgSrc='/images/ic_more.png' bind:tap="morePage"></button-bar>
-  <button-bar title="评价" showRight='false' contentLeft='12' titleLeft='2' style="width: 33%;" font='15' imgSrc='/images/ic_evaluation.png' bind:tap="reviewPage"></button-bar>
+   <view class="grid-item" bind:tap="scanVerification" >
+     <image class="grid-icon" src="/images/ic_delivering.png" mode="aspectFit"></image>
+     <text class="grid-title">测试核销</text>
+   </view>
+ </view>
 
-  <button-bar title="我的" showRight="false" contentLeft='12' titleLeft='2' style="width: 33%;" font='15' imgSrc='/images/ic_mine.png' bind:tap="minePage"></button-bar>
-</view>
 
-<view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;">
-  <button-bar title="{{storeContactPhone}}" bindtap="callPhone" style="width: 100%;" imgSrc='/images/image.jpg' rightImgSrc='/images/ic_tel.png' ></button-bar>
-</view> -->
-
-<view style="width: 200rpx;">
-  <button-v title="测试NFC"  imgSrc='/images/ic_delivering.png' bind:tap="devTest"></button-v>
-</view>
 
 <!-- 这个是测试的
 <view style="padding: 20rpx;margin-left: 100rpx;">

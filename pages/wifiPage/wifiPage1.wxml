@@ -1,0 +1,50 @@
+<!--pages/subPage/wifiPage/wifiPage.wxml-->
+<nav-bar title="Wi-Fi" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+
+
+<swiper style="width: {{screenWidth}}px; height: {{safeHeight}}px;" current="{{currentPage}}" previous-margin="0rpx" next-margin="0rpx" indicator-active-color="#3F74F8" indicator-dots="false" >
+
+  <swiper-item wx:for="{{storeList}}" wx:key="id">
+  <view class="wifi-title">房间名称 {{item.room.nickNum}}</view>
+  <view class="wifi-name">Wi-Fi名称：{{item.room.wifiName}}</view>
+  <view class="wifi-title" style="padding-top: 50px;">Wi-Fi名称密码</view>
+  <view class="h-stack" style="padding-top: 40rpx;">
+    <view style="flex: 1;"></view>
+
+    <view
+    wx:for="{{item.room.wifiPwd}}"
+    wx:for-item="char"
+    wx:for-index="i"
+    wx:key="i"
+  >
+  <view class="wifi-value">{{char}}</view>
+    </view>
+
+    <view style="flex: 1;"></view>
+  </view>
+
+  <view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;  width: {{screenWidth - 16}}px;">
+    <view class="button-bar" style="width: 100%; margin-top: 80rpx;" bind:tap="copyPassword"
+    data-id="{{item.room.wifiPwd}}"
+    >复制密码</view>
+  </view>
+
+  <view class="h-stack" style="padding-left: 16rpx; padding-right: 16rpx;  width: {{screenWidth - 16}}px;">
+    <view class="button-bar"   style="width: 100%; margin-top: 80rpx;display: none;" bind:tap="connectWifiFun">点击自动连接Wi-Fi</view>
+  </view>
+
+
+  </swiper-item>
+
+
+</swiper>
+
+
+<block wx:if="{{wifiName.length > 0}}"></block>
+<block wx:else>
+  <view class="v-stack" style="height: {{safeHeight}}px; align-items: center; justify-content: center;">
+    <image style="width: 254rpx; height: 254rpx;" src="/images/ic_nodata_wifi.png" mode="aspectFit" />
+    <view style="font-size: 28rpx; font-weight: 500; color: #9E9E9E; padding-top: 8rpx;">房间暂未配置WIFI</view>
+    <view style="height: 300rpx;"></view>
+  </view>
+</block>

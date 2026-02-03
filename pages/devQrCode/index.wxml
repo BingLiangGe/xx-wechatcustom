@@ -1,0 +1,58 @@
+<nav-bar title="返回" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
+<view class="page">
+
+
+<view class="code">
+  <view style="color:#666;">
+    {{couponData.dateTime}}
+  </view>
+
+  <view style="color:#07c160;">
+    已核销：{{couponData.number}} 张
+  </view>
+</view>
+
+
+
+
+<!-- 优惠卡片 -->
+<view wx:if="{{coupon}}" class="coupon-card">
+
+  <view class="coupon-header">
+    <text class="coupon-title">{{couponInfo.type}}</text>
+  </view>
+
+  <view class="coupon-body">
+    <view class="price">
+      <text>{{couponInfo.number}} 张</text>
+    </view>
+    <view class="expire">
+      有效期：{{couponInfo.endTime}}
+    </view>
+  </view>
+
+  <view class="coupon-footer">
+    <button
+      class="use-btn"
+      bindtap="confirmUse"
+      disabled="{{couponStatus}}"
+    >
+      <!-- {{couponInfo.status ? '已核销' : '确认核销'}} -->
+
+      {{couponName}}
+    </button>
+  </view>
+
+</view>
+
+<view style="height: 300rpx;"></view>
+<!-- 扫码按钮 -->
+<view class="scan-area">
+  <button class="scan-btn" bindtap="scanCode">
+    扫码核销
+  </button>
+</view>
+
+</view>
+
+

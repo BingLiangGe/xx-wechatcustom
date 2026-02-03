@@ -24,7 +24,6 @@ Page({
     
     if(selectedOrderData !=''){
 
-      // newArr.push(storeList[0]);
       this.setData({
         selectedOrderData:  selectedOrderData
       })

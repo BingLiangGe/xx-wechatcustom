@@ -143,11 +143,7 @@ Page({
 
     //这里请求后台，拿到写入的指令，
 
-    NFC.writeUpgradeCard(5,0, function() {
-      wx.showToast({
-        title: '写入成功',
-      })
-    })
+    
 
   },
 

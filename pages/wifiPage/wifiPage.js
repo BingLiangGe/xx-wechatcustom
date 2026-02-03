@@ -6,7 +6,8 @@ Page({
    * 页面的初始数据
    */
   data: {
-    wifiName:'123456',
+    wifiName:'',
+    wifiPwd:'',
     startError: '',//初始化错误提示
     wifiListError: false, //wifi列表错误显示开关
     wifiListErrorInfo: '',//wifi列表错误详细
@@ -19,7 +20,8 @@ Page({
     screenWidth: 300,
     safeHeight: 300,
     storeList:[],
-    wifiPwd:''
+    charList:[],
+    selectedOrderData:{}
   },
 
   /**
@@ -28,16 +30,45 @@ Page({
   onLoad(options) {
     const height = app.getSafeHeight()
     const width = app.getSafeWidth()
-    
-
 
     var storeList= wx.getStorageSync('userInfo');
 
-    this.setData({
-      screenWidth:  width,
-      safeHeight: height,
-      storeList:storeList
-    })
+    //这里判断酒店是否有配置wifi ，如果有，就优先用酒店的配置，如果没有，就取房间的wifi 字段，还是没有的话，就显示未配置wifi信息
+    const selectedOrderData = wx.getStorageSync('selectedOrderData') || '';
+    
+    if(selectedOrderData !=''){
+
+      console.log(selectedOrderData.store.wifiPWD)
+
+      if(selectedOrderData.store.wifiPWD === null || selectedOrderData.store.wifiName=== null){
+
+        if(selectedOrderData.room.wifiName === null || selectedOrderData.room.wifiPwd=== null){
+
+        }else{
+          this.setData({
+            wifiName:  selectedOrderData.store.wifiName,
+            wifiPwd:selectedOrderData.store.wifiPWD,
+            charList: selectedOrderData.store.wifiPWD.split('')
+          })
+        }
+      }else{
+
+        this.setData({
+          wifiName:  selectedOrderData.store.wifiName,
+          wifiPwd:selectedOrderData.store.wifiPWD,
+          charList: selectedOrderData.store.wifiPWD.split('')
+        })
+      }
+
+      this.setData({
+        selectedOrderData:  selectedOrderData,
+        screenWidth:  width,
+        safeHeight: height,
+        storeList:storeList
+      })
+    }
+
+   
 
 
   },

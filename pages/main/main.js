@@ -150,6 +150,7 @@ Page({
     selectedOrderIndex: 0,
     selectedOrder: null,
     advertiseList:[],
+    selectedOrderData:{},
 
     oneRows1:[],
     towRows1:[],
@@ -189,6 +190,7 @@ Page({
     functionGrid: [],
     screenWidth: 300,
     safeHeight: 300,
+    timer: null,
   },
 
   callPhone(phone) {
@@ -225,6 +227,8 @@ Page({
       isLogin: islogin,
       functionGrid:functionGrid
     })
+
+    
 
 
     this.getRoomOrders()
@@ -438,27 +442,66 @@ Page({
       })
     }else{
 
-      this.getHotelList()
+      this.timer = setInterval(() => {
+        console.log('每 3 秒执行一次')
+        // TODO：你的逻辑
 
-      this.getMessageNumber();
+        this.getMessageNumber();
+        this.getHotelList()
+      }, 1000000)
 
 
     wx.setStorageSync('selectedOrderIndex', 0)
 
     this.initOrderData()
 
-    this.getAdvertiseList()
+    
     }
 
+    this.getAdvertiseList()
     
   },
 
+  //测试NFC
   devTest(){
     wx.navigateTo({
       url: '/pages/devTest1/index',
     })
+  },
 
-    
+  //测试核销
+  scanVerification(){
+
+    wx.navigateTo({
+      url: '/pages/devQrCode/index',
+    })
+
+
+    // wx.scanCode({
+    //   onlyFromCamera: false, // true：只允许相机扫码，false：相机+相册
+    //   scanType: ['qrCode', 'barCode'], // 二维码 + 条形码
+    //   success(res) {
+    //     console.log('扫码成功：', res)
+    //     /*
+    //       res.result     // 扫码内容
+    //       res.scanType   // 扫码类型
+    //       res.charSet    // 字符集
+    //       res.path       // 小程序码时才有
+    //     */
+    //     wx.showToast({
+    //       title: '扫码成功',
+    //       icon: 'success'
+    //     })
+    //   },
+    //   fail(err) {
+    //     console.log('扫码失败：', err)
+    //     wx.showToast({
+    //       title: '已取消',
+    //       icon: 'none'
+    //     })
+    //   }
+    // })
+
   },
 
   onShareAppMessage() {
@@ -592,14 +635,46 @@ Page({
     Net.requestP("api/lock/list", param, true, function (result) {
       console.log("api/lock/list")
       console.log(result.data)
-      self.setData({
-        orderList: result.data
-      })
+      
 
       wx.setStorageSync('selectedOrderData', result.data[0])
       wx.setStorageSync('storeList', result.data)
       wx.setStorageSync('userInfo', result.data)
       self.initStoreData()
+
+      console.log("------------------------------------------------进来load")
+    console.log(self.data.functionGrid)
+
+    
+    console.log(result.data[0])
+    //这里根据后台配置的信息，控制是否显示门禁、电梯、健身房、洗衣房
+    const newTowRows = self.data.functionGrid.filter(item => {
+      // 当 laundrySwitch = 0 时，移除 laundry
+      if (item.type === 'entranceDoor' && result.data[0].store.isEntranceGuard === 0) {
+        return false
+      }
+      if (item.type === 'elevator' && result.data[0].store.isElevator === 0) {
+        return false
+      }
+
+      if (item.type === 'fitness' && result.data[0].store.isFitness === 0) {
+        return false
+      }
+
+      if (item.type === 'laundry' && result.data[0].store.isLaundry === 0) {
+        return false
+      }
+      return true
+    })
+
+    self.setData({
+      orderList: result.data,
+      selectedOrderData:result.data[0],
+      functionGrid:newTowRows
+    })
+
+    console.log(newTowRows)
+
       /// 获取酒店订单列表
       //self.getRoomOrders()
       //self.getHotelProperty()

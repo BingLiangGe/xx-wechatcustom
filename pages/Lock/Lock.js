@@ -43,6 +43,7 @@ Page({
     _discoveryStarted:false,
     isfundble:false,//匹配到对应的设配
     canWrite:false,
+    selectedDeviceVersion:''
   },
 
   /**
@@ -76,37 +77,63 @@ Page({
       powerInfo: powerInfo
     })
 
+    //默认是第一个页面（蓝牙开锁）
     this.setData({
-      currentPage: 0,
-      keyType: 1
-    })
-
-    //获取离线密码
-    this.getOrderPassword()
-
-    var self = this;
-    this.timer = setTimeout(() => {
-      console.log('5 秒到了，执行任务');
-
-      var status=self.data.connectState;
-      if(status!=2){
-         // 这里写你要执行的逻辑
-      this.setData({
-        connectState: 1,
-        currentPage: 1,
-        keyType: 1
-      })
-      }
-     
+      currentPage: 0
       
+    })
+    //keyType: 1
 
-      // 执行完立刻销毁（其实 setTimeout 本身就是一次性的）
-      this.clearTimer();
-    }, 7000);
+    
 
     
     
   },
+
+  selectPage(version){
+
+    var self = this;
+
+    //01 不带键盘
+    //02 支持密码开门
+    //03 支持反扫码开门        
+    //A1 不带密码开门        
+    //A2 支持密码开门        
+    //10 支持身份证刷卡
+    
+    if(version ==='01'){
+
+    }
+
+    if(version ==='02' || version ==='A2'){
+      //获取离线密码
+      this.getOrderPassword()
+      this.timer = setTimeout(() => {
+        console.log('5 秒到了，执行任务');
+  
+        var status=self.data.connectState;
+        if(status!=2){
+           // 这里写你要执行的逻辑
+          this.setData({
+            connectState: 1,
+            currentPage: 1,
+            keyType: 1 //这里要根据硬件版本来
+          })
+        }
+  
+        // 执行完立刻销毁（其实 setTimeout 本身就是一次性的）
+        this.clearTimer();
+      }, 7000);
+    }
+
+    
+
+    
+    
+
+
+  },
+
 
   clearTimer() {
     if (this.timer) {
@@ -142,6 +169,20 @@ Page({
    */
   onUnload() {
     this.clearTimer();
+
+    wx.closeBLEConnection({
+      deviceId: this.data.device.deviceId,
+      success: function (res) {
+
+      },
+    })
+
+    // wx.closeBLEConnection({ deviceId })
+    wx.stopBluetoothDevicesDiscovery()
+    wx.closeBluetoothAdapter()
+
+    wx.offBLEConnectionStateChange();
+    wx.offBLECharacteristicValueChange();
 
   },
 
@@ -235,7 +276,6 @@ Page({
 
   /// 连接设备
   connectDevice: function (device) {
-    console.log('正在连接')
     console.log(device)
     //停止蓝牙扫描
     wx.stopBluetoothDevicesDiscovery();
@@ -255,7 +295,7 @@ Page({
 
     const deviceId = device.deviceId
 
-    console.log('开始连接')
+    console.log('开始连接--------------------------------------------------')
     wx.createBLEConnection({
       deviceId,
       success: (res) => {        
@@ -263,7 +303,7 @@ Page({
 
         self.lockCommand("A0")
         // self.lockCommand("A4")
-
+        console.log('--------------------------------------------------连接成功，发送了A0指令了')
         self.setData({
           connectState: 2,
           device: device
@@ -507,10 +547,12 @@ Page({
     var self = this;
     var device = this.device;
     const value = device.value;
-    if (value == "") {
+    if (value.lengtg < 1) {
       console.log('指令不能为空');
       return;
     }
+
+    console.log("发送数据sendData:-------"+value)
     let mtu = (23 - 3) * 2
     const packets = this.unpacket(value,mtu)
     console.log(packets)
@@ -693,7 +735,7 @@ Page({
           device.service = service
           //解析广播数据 device.advertisData 0001200210E34F0422000000F3FFFF6967501FCF8763D80E30
           device.listemData = self.parsingMacWithBuffer(device.advertisData);
-          console.log('发现设备：' + device.listemData.mac)
+          
           console.log(device.listemData)
           console.log(device.listemData.value)
 
@@ -705,17 +747,7 @@ Page({
           const lock=wx.getStorageSync('device')
           var resultStr=device.listemData.value;
           var substr = resultStr.substring(0, 4);
-          if(substr==='0000'){// 这个是检测广播，设备是否未激活，如果没有激活，就发A2指令激活
-            
-            //发送A2 
-            self.lockCommand('A2')
-            console.log("发送A2指令了")
-    
-            setTimeout(() => {
-              //self.lockCommand("A0")//对时
-            }, 500)
-          }
-
+          
           // this.setData({
           //   connectState: 0
           // })
@@ -731,6 +763,37 @@ Page({
           if (device.listemData.mac === deviceMac) {
             console.log('bbbbbbbb')
     
+            console.log('发现设备---------------------------------------：' + device.listemData.mac)
+
+            // 这个是检测广播，设备是否未激活，如果没有激活，就发A2指令激活
+            if(substr==='0000'){
+            
+              //发送A2 
+              self.lockCommand('A2')
+              console.log("发送A2指令了")
+      
+              setTimeout(() => {
+                //self.lockCommand("A0")//对时
+              }, 500)
+            }
+  
+            var version=resultStr.substring(6,8);
+            console.log("硬件版本-----------------------------------"+version)
+            self.setData({
+              selectedDeviceVersion: version
+            })
+
+            //这里根据硬件型号，来确定是否有密码按键
+            self.selectPage(version)
+            
+            //01 不带键盘
+            //02 支持密码开门
+            //03 支持反扫码开门
+            //A1 不带密码开门
+            //A2 支持密码开门
+            //10 支持身份证刷卡
+
+
             self.connectDevice(self.device)
           }
 

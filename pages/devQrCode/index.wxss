@@ -1,0 +1,99 @@
+.page {
+  min-height: 100vh;
+  background: #f6f7fb;
+  padding: 40rpx;
+  box-sizing: border-box;
+
+  /* width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center; */
+}
+
+/* 扫码区域 */
+.scan-area {
+  margin-bottom: 40rpx;
+}
+
+.scan-btn {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: #fff;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  padding: 20rpx 0;
+}
+
+/* 优惠卡片 */
+.coupon-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.08);
+}
+
+/* 头部 */
+.coupon-header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 30rpx;
+}
+
+.coupon-title {
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+/* 内容 */
+.coupon-body {
+  padding: 40rpx 30rpx;
+  text-align: center;
+}
+
+.price {
+  color: #ff4d4f;
+  font-size: 40rpx;
+  margin-bottom: 20rpx;
+}
+
+.price text {
+  font-size: 72rpx;
+  font-weight: bold;
+}
+
+.expire {
+  color: #888;
+  font-size: 26rpx;
+}
+
+/* 底部 */
+.coupon-footer {
+  padding: 30rpx;
+}
+
+.use-btn {
+  background: #07c160;
+  color: #fff;
+  border-radius: 50rpx;
+  font-size: 30rpx;
+  padding: 18rpx 0;
+}
+
+.use-btn[disabled] {
+  background: #ccc;
+  color: #fff;
+}
+
+
+
+.code{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  background: #ffffff;
+  border-radius: 12rpx;
+  box-shadow: 0 6rpx 16rpx rgba(0,0,0,0.05);
+  font-size: 26rpx;
+  color: #333;
+}

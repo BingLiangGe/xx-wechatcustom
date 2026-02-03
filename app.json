@@ -55,7 +55,8 @@
     "pages/subPage/invoicePage/invoiceList",
     "pages/subPage/invoicePage/details",
     "pages/message/index",
-    "pages/devTest1/index"
+    "pages/devTest1/index",
+    "pages/devQrCode/index"
   ],
   "window": {
     "disableScroll": true,
