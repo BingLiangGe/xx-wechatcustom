@@ -45,9 +45,6 @@
 
         </view>
 
-
-
-
       </view>
     </view>
     <view wx:if="{{keyboardHeight}}" style="height:{{keyboardHeight}}px"></view>

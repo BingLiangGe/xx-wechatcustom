@@ -2,7 +2,8 @@
 
 // const baseURL = "https://meshapi.wlank.com/api/"
 
-const baseURL = "https://wp-api.wangpeiaiot.com/hotel/"
+// const baseURL = "https://wp-api.wangpeiaiot.com/hotel/" //测试
+const baseURL = "https://api.nexloko.com/v1/"
 
 const smartLockURL = "https://www.commlotus.com/smart-lock/lock-management/"
 // const baseURL = "http://192.168.2.91:36115/"

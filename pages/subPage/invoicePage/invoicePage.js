@@ -31,6 +31,9 @@ Page({
       safeHeight: height
     })
 
+    wx.setStorageSync('billFormat', 'PDF')
+    wx.setStorageSync('billType', '企业单位')
+
 
     
 
@@ -126,6 +129,8 @@ Page({
       phone:  wx.getStorageSync('phone'),
       remark: self.data.remark,
       hotelId:selectedOrderData.store.id,
+      orderId:selectedOrderData.id,
+      roomId:selectedOrderData.roomId,
       type:  wx.getStorageSync('billType'),
       mail:  wx.getStorageSync('billEmail'),
       format:  wx.getStorageSync('billFormat'),

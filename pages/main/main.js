@@ -936,6 +936,10 @@ this.getHotelList()
     //   icon: 'none'
     // })
     // return
+    // wx.navigateTo({
+    //   url: '/pages/deliverItems/index',
+    // })
+
     wx.navigateTo({
       url: '/pages/deliverItems/index',
     })

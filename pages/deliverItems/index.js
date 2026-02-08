@@ -98,12 +98,15 @@ Page({
     const content = e.currentTarget.dataset.content;
     console.log(content)
 
+    const selectedOrderData=wx.getStorageSync('selectedOrderData');
+
     //这里把发送的消息发送到后台
     var self = this;
     const param = {
       phone:  wx.getStorageSync('phone'),
       hotelId:this.data.sleectRoomData.store.id,
-      text:content
+      text:content,
+      orderId:selectedOrderData.id
     }
 
    Net.requestP("api/chat/customer/", param, false, function (result) {

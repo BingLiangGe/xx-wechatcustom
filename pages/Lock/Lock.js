@@ -533,7 +533,7 @@ Page({
       wx.hideLoading()
       self.sendData(result.data)
 
-      // self.sendData("A4000128697D9A6000000000000000040028715A")//这里测试
+      //  self.sendData("A40000186997F86000000000000000040BD63114")//这里测试
 
       self.reportCommand(result.data) //写入日志
     })
