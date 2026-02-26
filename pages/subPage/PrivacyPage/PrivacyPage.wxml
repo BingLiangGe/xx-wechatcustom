@@ -1,4 +1,6 @@
 <!--pages/subPage/PrivacyPage/PrivacyPage.wxml-->
 <nav-bar title="隐私政策" show-back="{{true}}" bind:back="onNavBack"></nav-bar>
 
-<web-view src="https://www.l0k0.cn/client/install_privacy.html"/>
+<!-- <web-view src="https://www.l0k0.cn/client/install_privacy.html"/> -->
+
+<web-view src="https://www.nexloko.com/privacy.html"/>

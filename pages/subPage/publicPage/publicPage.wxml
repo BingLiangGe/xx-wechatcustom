@@ -49,7 +49,7 @@
 
         
         <view class="btn-row" wx:if="{{activeTab=='unused'}}">
-          <button class="btn-confirm" bind:tap="extensionRoom">点击制卡</button>
+          <button class="btn-confirm" bind:tap="extensionCard">点击制卡</button>
           <button class="btn-cancel" bind:tap="details" data-id='{{item.id}}'>查看详情</button>
         </view>
 

@@ -90,6 +90,47 @@ Page({
 
   },
 
+  // 制卡
+  extensionCard(){
+    // 请求后台接口，制卡
+
+    var self = this
+    // NFC.initNFC(function () {
+    //   self.weiteFCardV2()
+    // })
+
+
+    //这里去请求后台，拿到指令，扇区，密码
+
+    Net.requestP("api/extension/room/list", param, false, function (result) {
+      console.log(result);
+
+      if(result.code==200){
+        
+          console.log(result.data.cmd)
+          console.log(result.data.sector)
+          console.log(result.data.sectorPassword)
+
+          var cmd=result.data.cmd;
+          var sector=result.data.sector;
+          var sectorPassword=result.data.sectorPassword;
+
+          NFC.weiteFCardV2(sector,0, '',cmd,sectorPassword,function() {
+            wx.showToast({
+              title: '续卡成功',
+            })
+          })
+      }
+   })
+
+    // NFC.weiteFCardV2(5,0, '','A4000152698D8880000000698BEA1A040F27B91D','123456',function() {
+    //   wx.showToast({
+    //     title: '续卡成功',
+    //   })
+    // })
+    
+  },
+
   extensionRoom(){
 
 

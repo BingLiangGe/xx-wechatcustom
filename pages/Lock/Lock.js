@@ -265,6 +265,10 @@ Page({
     wx.navigateTo({
       url: '/pages/subPage/bleGuide/bleGuide',
     })
+
+    //this.lockCommand("A0")
+
+
   },
 
   
@@ -301,9 +305,14 @@ Page({
       success: (res) => {        
         self.getBLEDeviceServices(deviceId)
 
-        self.lockCommand("A0")
+        //self.lockCommand("A0")
         // self.lockCommand("A4")
-        console.log('--------------------------------------------------连接成功，发送了A0指令了')
+        console.log('--------------------------------------------------连接成功')
+
+        setTimeout(() => {
+          self.lockCommand("A0")//对时
+        }, 500)
+
         self.setData({
           connectState: 2,
           device: device
@@ -552,7 +561,7 @@ Page({
       return;
     }
 
-    console.log("发送数据sendData:-------"+value)
+    console.log(device+"发送数据sendData:-------"+value)
     let mtu = (23 - 3) * 2
     const packets = this.unpacket(value,mtu)
     console.log(packets)
@@ -776,6 +785,8 @@ Page({
                 //self.lockCommand("A0")//对时
               }, 500)
             }
+
+            
   
             var version=resultStr.substring(6,8);
             console.log("硬件版本-----------------------------------"+version)

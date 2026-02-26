@@ -239,7 +239,7 @@ handle = {
         let md5String = CtyptoM.HexMD5(typeArray);
         //var value = 'A4' + F + md5String.slice(0, 28)
         console.log('验证成功');
-        var value="A4000111697D9A6000000000000000040E5A435A";
+        var value="A4000152698D8880000000698BEA1A040F27B91D";
         
         // 前 32 位
         var part1 = value.slice(0, 32);
@@ -293,6 +293,89 @@ handle = {
         //     self.mifare.close()
         //   })
         // })
+      })
+    })
+  },
+
+
+
+  /**
+   * 制作测试卡
+   * @param {*} sector 扇区
+   * @param {*} blockIndex 扇区下对应的块下标
+   * @param {*} F 卡类型
+   * @param {*} callblock 回调
+   * @param {*} val 指令
+   * @param {*} password 密码
+   */
+  weiteFCardV2: function (sector, blockIndex, F ,val,password,callblock) {
+    var self = this
+    this.connectTag( function () {
+      console.log('连接成功');
+      self.verifySector(parseInt(sector),0, function (sector, result) {
+        if (result === false) {
+          wx.showToast({
+            title: '认证失败!',
+            icon: 'none'
+          });
+          return
+        }
+
+        console.log('指令'+val);
+        console.log('密码'+password);
+        console.log('验证成功');
+        var typeArray = new Uint8Array([0x46,0x41,0x43,...self.uid])
+        let md5String = CtyptoM.HexMD5(typeArray);
+        //var value = 'A4' + F + md5String.slice(0, 28)
+        console.log('验证成功'+val);
+        //var value="A4000152698D8880000000698BEA1A040F27B91D";
+        var value=val;
+        
+        // 前 32 位
+        var part1 = value.slice(0, 32);
+
+        //0E5A435A
+
+        // 后 8 位
+        var part2 = value.slice(32);
+
+        //var part3 = "123456";
+        var part3 = password;
+
+        var comBuffer1 = UT.buildWriteData(sector,blockIndex, part1)
+        var comBuffer2 = UT.buildWriteData(sector,blockIndex+1, part2)
+        var comBuffer3 = UT.buildWriteData(sector,blockIndex+2, part3)
+
+        self.writeSector(comBuffer1, function () {
+          ///修改扇区秘钥
+          var buffer = UT.buildWriteData(sector,blockIndex, part1)
+          self.writeSector(buffer, function () {
+            typeof callblock == 'function' && callblock()
+            //self.mifare.close()
+          })
+        })
+
+        self.writeSector(comBuffer2, function () {
+          ///修改扇区秘钥
+          var buffer = UT.buildWriteData(sector,blockIndex+1, part2)
+          self.writeSector(buffer, function () {
+            typeof callblock == 'function' && callblock()
+            //self.mifare.close()
+          })
+        })
+
+        
+        
+        self.writeSector(comBuffer3, function () {
+          var buffer = UT.buildWriteData(sector,blockIndex+2, part3)//4C4B4C4F434BFF0780694C4B4C4F434B'4C4B4C4F434BFF0780694C4B4C4F434B')
+          ///修改扇区秘钥
+          self.writeSector(buffer, function () {
+            typeof callblock == 'function' && callblock()
+            self.mifare.close()
+          })
+        })
+
+        
       })
     })
   },
